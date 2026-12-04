@@ -1,10 +1,12 @@
-import { Navigate, Route, Routes } from 'react-router-dom'
+import { Route, Routes } from 'react-router-dom'
 import RequireAuth from './auth/RequireAuth.jsx'
 import Layout from './components/Layout.jsx'
 import AccountsPage from './pages/AccountsPage.jsx'
+import CalendarPage from './pages/CalendarPage.jsx'
 import CompetenciesPage from './pages/CompetenciesPage.jsx'
 import EditStudentPage from './pages/EditStudentPage.jsx'
 import GroupSetPage from './pages/GroupSetPage.jsx'
+import HomePage from './pages/HomePage.jsx'
 import ImportPage from './pages/ImportPage.jsx'
 import LoginPage from './pages/LoginPage.jsx'
 import NotFoundPage from './pages/NotFoundPage.jsx'
@@ -26,7 +28,8 @@ export default function App() {
           </RequireAuth>
         }
       >
-        <Route index element={<Navigate to="/students" replace />} />
+        <Route index element={<HomePage />} />
+        <Route path="calendar" element={<CalendarPage />} />
         <Route path="students" element={<StudentsPage />} />
         <Route path="students/:id" element={<StudentDetailPage />} />
         <Route path="students/:id/edit" element={<EditStudentPage />} />
@@ -36,7 +39,14 @@ export default function App() {
         <Route path="projects/:id/edit" element={<ProjectFormPage />} />
         <Route path="group-sets/:id" element={<GroupSetPage />} />
         <Route path="competencies" element={<CompetenciesPage />} />
-        <Route path="import" element={<ImportPage />} />
+        <Route
+          path="import"
+          element={
+            <RequireAuth adminOnly>
+              <ImportPage />
+            </RequireAuth>
+          }
+        />
         <Route
           path="structure"
           element={

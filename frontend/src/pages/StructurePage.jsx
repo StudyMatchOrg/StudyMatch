@@ -1,15 +1,30 @@
 import { useCallback, useEffect, useState } from 'react'
-import { createCourseUnit, createDegree, getCourseUnits, getDegrees } from '../services/academicApi.js'
+import CourseUnitStaffForm from '../components/structure/CourseUnitStaffForm.jsx'
+import {
+  createCourseUnit,
+  createDegree,
+  getCourseUnits,
+  getDegrees,
+  updateCourseUnitStaff,
+} from '../services/academicApi.js'
+import { getAccounts } from '../services/accountsApi.js'
 
 const EMPTY_DEGREE = { code: '', name: '' }
 const EMPTY_COURSE_UNIT = { code: '', name: '', ects: 6, curricularYear: 1, semester: 1, degreeIds: [] }
 
-// Admin only: degrees and course units (UC3 to UC6).
+function teacherNames(unit) {
+  const names = unit.teachers.map((t) => t.displayName)
+  return unit.coordinator ? [`${unit.coordinator.displayName} (in charge)`, ...names] : names
+}
+
+// Admin only: degrees and course units (UC3 to UC6), and who teaches each course unit.
 export default function StructurePage() {
   const [degrees, setDegrees] = useState([])
   const [courseUnits, setCourseUnits] = useState([])
   const [degree, setDegree] = useState(EMPTY_DEGREE)
   const [courseUnit, setCourseUnit] = useState(EMPTY_COURSE_UNIT)
+  const [teachers, setTeachers] = useState([])
+  const [staffUnit, setStaffUnit] = useState(null)
   const [message, setMessage] = useState(null)
   const [error, setError] = useState(null)
 
@@ -26,6 +41,9 @@ export default function StructurePage() {
 
   useEffect(() => {
     load()
+    getAccounts()
+      .then((accounts) => setTeachers(accounts.filter((account) => account.role === 'TEACHER')))
+      .catch((err) => setError(err.message))
   }, [load])
 
   async function save(action, success, reset) {
@@ -58,6 +76,14 @@ export default function StructurePage() {
       () => createCourseUnit(body),
       `Course unit ${courseUnit.code.toUpperCase()} created.`,
       () => setCourseUnit(EMPTY_COURSE_UNIT),
+    )
+  }
+
+  function handleSaveStaff(coordinatorId, teacherIds) {
+    save(
+      () => updateCourseUnitStaff(staffUnit.id, coordinatorId, teacherIds),
+      `Teachers of ${staffUnit.code} saved.`,
+      () => setStaffUnit(null),
     )
   }
 
@@ -122,6 +148,8 @@ export default function StructurePage() {
                 <th className="number">Year</th>
                 <th className="number">Semester</th>
                 <th>Degrees</th>
+                <th>Teachers</th>
+                <th />
               </tr>
             </thead>
             <tbody>
@@ -135,11 +163,27 @@ export default function StructurePage() {
                   <td className="number">{u.curricularYear}</td>
                   <td className="number">{u.semester}</td>
                   <td>{u.degreeCodes.join(', ')}</td>
+                  <td className="small">{teacherNames(u).join(', ') || <span className="muted">–</span>}</td>
+                  <td>
+                    <button type="button" className="btn-small btn-secondary" onClick={() => setStaffUnit(u)}>
+                      Teachers
+                    </button>
+                  </td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
+        {staffUnit && (
+          <CourseUnitStaffForm
+            key={staffUnit.id}
+            courseUnit={staffUnit}
+            teachers={teachers}
+            onSave={handleSaveStaff}
+            onCancel={() => setStaffUnit(null)}
+          />
+        )}
+
         <h3>New course unit</h3>
         <form onSubmit={handleCreateCourseUnit}>
           <div className="form-grid">
