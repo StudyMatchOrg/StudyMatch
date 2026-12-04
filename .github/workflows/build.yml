@@ -41,6 +41,7 @@ jobs:
           args: >
             -Dsonar.organization=studymatchorg
             -Dsonar.projectKey=StudyMatchOrg_StudyMatch
+            -Dsonar.scanner.autoconfig.enabled=false
             -Dsonar.sources=backend/src/main,frontend/src
             -Dsonar.tests=backend/src/test
             -Dsonar.java.binaries=backend/target/classes
