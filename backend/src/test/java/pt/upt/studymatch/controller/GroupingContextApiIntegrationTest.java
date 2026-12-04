@@ -38,7 +38,11 @@ import pt.upt.studymatch.repository.GroupingContextRepository;
 import pt.upt.studymatch.repository.StudentRepository;
 import pt.upt.studymatch.repository.UserAccountRepository;
 
-/** Projects (grouping contexts) through the API, logged in as the teacher "marta". */
+/**
+ * Projects (grouping contexts) through the API, logged in as the teacher "marta", who teaches AED.
+ * A project belongs to a course unit the teacher teaches, and only students enrolled in it that
+ * year can take part.
+ */
 @SpringBootTest
 @AutoConfigureMockMvc
 @Transactional
@@ -72,6 +76,8 @@ class GroupingContextApiIntegrationTest {
     private GroupingContextRepository contextRepository;
 
     private CourseUnit aed;
+    private CourseUnit bd;
+    private Student gil;
     private Competency programming;
     private Competency maths;
     private UserAccount rui;
@@ -80,21 +86,32 @@ class GroupingContextApiIntegrationTest {
     @BeforeEach
     void createData() {
         Degree lei = degreeRepository.save(new Degree("LEI", "Engenharia Informática"));
-        aed = courseUnitRepository.save(new CourseUnit("AED", "Algoritmos e Estruturas de Dados", 7.5, 2, 1, Set.of(lei)));
+        UserAccount marta = accountRepository.save(new UserAccount("marta", "Prof. Marta", "hash", Role.TEACHER));
+        rui = accountRepository.save(new UserAccount("rui", "Prof. Rui", "hash", Role.TEACHER));
+        aed = new CourseUnit("AED", "Algoritmos e Estruturas de Dados", 7.5, 2, 1, Set.of(lei));
+        aed.assignStaff(marta, Set.of());
+        aed = courseUnitRepository.save(aed);
+        bd = new CourseUnit("BD", "Bases de Dados", 6, 2, 1, Set.of(lei));
+        bd.assignStaff(rui, Set.of());
+        bd = courseUnitRepository.save(bd);
         programming = competencyRepository.save(new Competency("PROG", "Programming", null));
         maths = competencyRepository.save(new Competency("MATH", "Mathematical Reasoning", null));
-        accountRepository.save(new UserAccount("marta", "Prof. Marta", "hash", Role.TEACHER));
-        rui = accountRepository.save(new UserAccount("rui", "Prof. Rui", "hash", Role.TEACHER));
         accountRepository.save(new UserAccount("boss", "The Admin", "hash", Role.ADMIN));
         String[] names = {"Filipa", "Ana", "Eva", "Bruno", "Duarte", "Carla"};
         for (int i = 0; i < names.length; i++) {
             Student student = studentRepository.save(
                     new Student("5200" + i, names[i], "5200" + i + "@alunos.upt.pt", lei, 2025));
             students.add(student);
-            if (i < 5) {
-                recordRepository.save(new AcademicRecord(student, aed, "2026/2027", 1, RecordStatus.ENROLLED, null));
-            }
+            recordRepository.save(new AcademicRecord(student, aed, "2026/2027", 1, RecordStatus.ENROLLED, null));
         }
+        // Gil took AED the year before, so he is not enrolled in it in 2026/2027.
+        gil = studentRepository.save(new Student("52010", "Gil", "52010@alunos.upt.pt", lei, 2024));
+        recordRepository.save(new AcademicRecord(gil, aed, "2025/2026", 1, RecordStatus.PASSED, 14));
+    }
+
+    private String projectFor(CourseUnit unit, List<Student> chosen) {
+        return project("Project", 3, chosen, Map.of(programming, 1.0))
+                .replace("\"courseUnitId\": " + aed.getId(), "\"courseUnitId\": " + unit.getId());
     }
 
     private String project(String name, int groupSize, List<Student> chosen, Map<Competency, Double> importance) {
@@ -133,9 +150,58 @@ class GroupingContextApiIntegrationTest {
         mockMvc.perform(get(URL + "/candidates").param("courseUnitId", aed.getId().toString())
                         .param("academicYear", "2026/2027"))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.length()").value(5))
+                .andExpect(jsonPath("$.length()").value(6))
                 .andExpect(jsonPath("$[0].name").value("Ana"))
-                .andExpect(jsonPath("$[4].name").value("Filipa"));
+                .andExpect(jsonPath("$[5].name").value("Filipa"));
+    }
+
+    @Test
+    void onlyStudentsEnrolledInTheCourseUnitThatYearCanTakePart() throws Exception {
+        List<Student> withGil = new ArrayList<>(students);
+        withGil.add(gil);
+
+        mockMvc.perform(post(URL).contentType(MediaType.APPLICATION_JSON).content(projectFor(aed, withGil)))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.message").value("Only students enrolled in AED in 2026/2027 can take part in "
+                        + "this project, and these are not: Gil (52010)"));
+        mockMvc.perform(get(URL)).andExpect(jsonPath("$.length()").value(0));
+    }
+
+    @Test
+    void aTeacherOnlyMakesProjectsForTheCourseUnitsSheTeaches() throws Exception {
+        mockMvc.perform(post(URL).contentType(MediaType.APPLICATION_JSON).content(projectFor(bd, List.of())))
+                .andExpect(status().isForbidden())
+                .andExpect(jsonPath("$.message")
+                        .value("You do not teach BD: projects can only be made for the course units you teach"));
+        mockMvc.perform(get(URL + "/candidates").param("courseUnitId", bd.getId().toString())
+                        .param("academicYear", "2026/2027"))
+                .andExpect(status().isForbidden());
+    }
+
+    @Test
+    void aProjectCannotBeMovedToACourseUnitTheTeacherDoesNotTeach() throws Exception {
+        String created = mockMvc.perform(post(URL).contentType(MediaType.APPLICATION_JSON)
+                        .content(sixStudentsInGroupsOfThree()))
+                .andExpect(status().isCreated())
+                .andReturn().getResponse().getContentAsString();
+        Number id = com.jayway.jsonpath.JsonPath.read(created, "$.id");
+
+        mockMvc.perform(put(URL + "/" + id).contentType(MediaType.APPLICATION_JSON).content(projectFor(bd, List.of())))
+                .andExpect(status().isForbidden());
+        mockMvc.perform(get(URL + "/" + id)).andExpect(jsonPath("$.courseUnit.code").value("AED"));
+    }
+
+    @Test
+    @WithMockUser(username = "boss", roles = "ADMIN")
+    void anAdminMakesProjectsForAnyCourseUnitButStillWithEnrolledStudents() throws Exception {
+        Student enrolledInBd = students.getFirst();
+        recordRepository.save(new AcademicRecord(enrolledInBd, bd, "2026/2027", 1, RecordStatus.ENROLLED, null));
+
+        mockMvc.perform(post(URL).contentType(MediaType.APPLICATION_JSON).content(projectFor(bd, List.of(enrolledInBd))))
+                .andExpect(status().isCreated())
+                .andExpect(jsonPath("$.courseUnit.code").value("BD"));
+        mockMvc.perform(post(URL).contentType(MediaType.APPLICATION_JSON).content(projectFor(bd, students)))
+                .andExpect(status().isBadRequest());
     }
 
     @Test
@@ -165,7 +231,8 @@ class GroupingContextApiIntegrationTest {
         mockMvc.perform(post(URL).contentType(MediaType.APPLICATION_JSON)
                         .content("{\"groupSize\": 3, \"studentIds\": [], \"competencies\": []}"))
                 .andExpect(status().isBadRequest())
-                .andExpect(jsonPath("$.message").value("name must not be blank"));
+                .andExpect(jsonPath("$.message").value(
+                        "academicYear must not be blank; courseUnitId must not be null; name must not be blank"));
     }
 
     @Test

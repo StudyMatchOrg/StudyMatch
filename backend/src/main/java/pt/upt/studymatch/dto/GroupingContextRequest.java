@@ -7,14 +7,14 @@ import jakarta.validation.constraints.Size;
 import java.util.List;
 
 /**
- * A project as the teacher defines it. The course unit and academic year are optional; they are
- * used to find the enrolled students, but any students can be chosen.
+ * A project as the teacher defines it. It belongs to a course unit (one the teacher teaches) in an
+ * academic year, and its students must be enrolled in that course unit in that year.
  */
 public record GroupingContextRequest(
         @NotBlank @Size(max = 100) String name,
         @Size(max = 500) String description,
-        Long courseUnitId,
-        @Size(max = 9) String academicYear,
+        @NotNull Long courseUnitId,
+        @NotBlank @Size(max = 9) String academicYear,
         @NotNull Integer groupSize,
         @NotNull List<@NotNull Long> studentIds,
         @NotNull List<@Valid @NotNull CompetencyImportance> competencies) {
