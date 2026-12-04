@@ -12,4 +12,10 @@ public interface DegreeRepository extends JpaRepository<Degree, Long> {
     Optional<Degree> findByCode(String code);
 
     boolean existsByCode(String code);
+
+    boolean existsByCodeAndIdNot(String code, Long id);
+
+    boolean existsByNameIgnoreCase(String name);
+
+    boolean existsByNameIgnoreCaseAndIdNot(String name, Long id);
 }

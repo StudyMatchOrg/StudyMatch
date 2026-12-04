@@ -18,17 +18,22 @@ public class Degree {
     @Column(nullable = false, unique = true, length = 20)
     private String code;
 
-    @Column(nullable = false, length = 150)
+    @Column(nullable = false, unique = true, length = 150)
     private String name;
 
     protected Degree() {}
 
     public Degree(String code, String name) {
+        change(code, name);
+    }
+
+    /** Changes the code and name. Codes are stored in capitals and names without extra spaces. */
+    public void change(String code, String name) {
         if (code == null || code.isBlank() || name == null || name.isBlank()) {
             throw new BusinessRuleException("A degree needs a code and a name");
         }
-        this.code = code.trim();
-        this.name = name.trim();
+        this.code = Names.code(code);
+        this.name = Names.clean(name);
     }
 
     public Long getId() {
