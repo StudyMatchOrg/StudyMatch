@@ -1,18 +1,40 @@
 import { useEffect, useState } from 'react'
-import { Link, useParams } from 'react-router-dom'
+import { Link, useNavigate, useParams } from 'react-router-dom'
+import ConfirmDialog from '../components/ConfirmDialog.jsx'
 import GroupGenerationSection from '../components/project/GroupGenerationSection.jsx'
-import { getProject } from '../services/projectsApi.js'
+import { useConfirm } from '../components/useConfirm.js'
+import { deleteProject, getProject } from '../services/projectsApi.js'
 
 export default function ProjectPage() {
   const { id } = useParams()
+  const navigate = useNavigate()
   const [project, setProject] = useState(null)
   const [error, setError] = useState(null)
+  const [deleteError, setDeleteError] = useState(null)
+  const { confirm, request, answer } = useConfirm()
 
   useEffect(() => {
     getProject(id)
       .then(setProject)
       .catch((err) => setError(err.message))
   }, [id])
+
+  async function handleDelete() {
+    const confirmed = await confirm({
+      title: `Delete ${project.name}?`,
+      message: 'The project and its list of students and competencies are deleted. This cannot be undone.',
+    })
+    if (!confirmed) {
+      return
+    }
+    setDeleteError(null)
+    try {
+      await deleteProject(project.id)
+      navigate('/projects')
+    } catch (err) {
+      setDeleteError(err.message)
+    }
+  }
 
   if (error) {
     return <p className="alert alert-error">{error}</p>
@@ -28,10 +50,16 @@ export default function ProjectPage() {
       </p>
       <div className="page-header">
         <h1>{project.name}</h1>
-        <Link className="btn btn-secondary" to={`/projects/${project.id}/edit`}>
-          Edit project
-        </Link>
+        <div className="actions">
+          <Link className="btn btn-secondary" to={`/projects/${project.id}/edit`}>
+            Edit project
+          </Link>
+          <button type="button" className="btn-danger" onClick={handleDelete}>
+            Delete project
+          </button>
+        </div>
       </div>
+      {deleteError && <p className="alert alert-error">{deleteError}</p>}
       {project.description && <p>{project.description}</p>}
 
       <section>
@@ -97,6 +125,7 @@ export default function ProjectPage() {
           </table>
         </div>
       </section>
+      <ConfirmDialog request={request} onAnswer={answer} />
     </>
   )
 }

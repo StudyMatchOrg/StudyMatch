@@ -572,3 +572,30 @@ label.inline {
   flex-wrap: wrap;
   gap: 4px;
 }
+
+/* Confirmations and other dialogs (<dialog>), used instead of window.confirm */
+
+.modal {
+  width: min(460px, calc(100vw - 32px));
+  max-height: calc(100vh - 32px);
+  overflow: auto;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+}
+
+.modal::backdrop {
+  background: rgb(0 0 0 / 45%);
+}
+
+.modal h2 {
+  margin-bottom: 8px;
+}
+
+.modal-actions {
+  justify-content: flex-end;
+  margin-top: 16px;
+}
+

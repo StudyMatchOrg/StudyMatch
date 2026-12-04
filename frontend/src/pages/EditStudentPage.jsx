@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
+import ConfirmDialog from '../components/ConfirmDialog.jsx'
 import StudentForm from '../components/StudentForm.jsx'
+import { useConfirm } from '../components/useConfirm.js'
 import { deleteStudent, getStudent, updateStudent } from '../services/studentsApi.js'
 
 export default function EditStudentPage() {
@@ -8,6 +10,7 @@ export default function EditStudentPage() {
   const navigate = useNavigate()
   const [student, setStudent] = useState(null)
   const [error, setError] = useState(null)
+  const { confirm, request, answer } = useConfirm()
 
   useEffect(() => {
     getStudent(studentId)
@@ -29,7 +32,11 @@ export default function EditStudentPage() {
   }
 
   async function handleDelete() {
-    if (!window.confirm(`Delete ${student.name}? Their grades and assessments are deleted too. This cannot be undone.`)) {
+    const confirmed = await confirm({
+      title: `Delete ${student.name}?`,
+      message: 'Their grades and initial assessments are deleted too. This cannot be undone.',
+    })
+    if (!confirmed) {
       return
     }
     setError(null)
@@ -64,6 +71,7 @@ export default function EditStudentPage() {
           </button>
         </section>
       )}
+      <ConfirmDialog request={request} onAnswer={answer} />
     </>
   )
 }
