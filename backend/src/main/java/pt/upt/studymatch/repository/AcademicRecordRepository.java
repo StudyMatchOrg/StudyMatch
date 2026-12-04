@@ -30,11 +30,8 @@ public interface AcademicRecordRepository extends JpaRepository<AcademicRecord, 
             """)
     Set<Long> findStudentIdsEnrolledIn(@Param("courseUnitId") Long courseUnitId);
 
-    boolean existsByStudentIdAndCourseUnitIdAndAcademicYearAndSemester(
-            Long studentId, Long courseUnitId, String academicYear, int semester);
-
-    boolean existsByStudentIdAndCourseUnitIdAndAcademicYearAndSemesterAndIdNot(
-            Long studentId, Long courseUnitId, String academicYear, int semester, Long id);
+    /** One enrolment per course unit and academic year: a repeated attempt is in another year. */
+    boolean existsByStudentIdAndCourseUnitIdAndAcademicYear(Long studentId, Long courseUnitId, String academicYear);
 
     boolean existsByStudentId(Long studentId);
 

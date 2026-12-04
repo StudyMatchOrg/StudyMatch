@@ -5,13 +5,15 @@ import jakarta.validation.constraints.NotNull;
 import pt.upt.studymatch.domain.RecordStatus;
 
 /**
- * A new attempt at a course unit. The grade rules (0–20, coherent with the status) are checked
- * by {@link pt.upt.studymatch.domain.AcademicRecord}, so they apply everywhere records are created.
+ * Adds a course unit to a student's history: the academic year and, if the student already has
+ * it, the final grade (0–20). The semester comes from the course unit and the status from the
+ * grade; older clients may still send them, but only with those same values
+ * (see {@link pt.upt.studymatch.domain.AcademicRecord#checkClientValues}).
  */
 public record AcademicRecordRequest(
         @NotNull Long courseUnitId,
         @NotBlank String academicYear,
-        @NotNull Integer semester,
-        @NotNull RecordStatus status,
-        Integer grade) {
+        Integer grade,
+        Integer semester,
+        RecordStatus status) {
 }

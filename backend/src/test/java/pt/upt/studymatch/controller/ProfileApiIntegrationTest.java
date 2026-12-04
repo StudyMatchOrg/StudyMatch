@@ -22,19 +22,23 @@ import pt.upt.studymatch.domain.CourseUnit;
 import pt.upt.studymatch.domain.CourseUnitCompetency;
 import pt.upt.studymatch.domain.Degree;
 import pt.upt.studymatch.domain.RecordStatus;
+import pt.upt.studymatch.domain.Role;
 import pt.upt.studymatch.domain.Student;
+import pt.upt.studymatch.domain.UserAccount;
 import pt.upt.studymatch.repository.AcademicRecordRepository;
 import pt.upt.studymatch.repository.CompetencyRepository;
 import pt.upt.studymatch.repository.CourseUnitCompetencyRepository;
 import pt.upt.studymatch.repository.CourseUnitRepository;
 import pt.upt.studymatch.repository.DegreeRepository;
 import pt.upt.studymatch.repository.StudentRepository;
+import pt.upt.studymatch.repository.UserAccountRepository;
 
 @SpringBootTest
 @AutoConfigureMockMvc
 @Transactional
-// Sprint 3: the API now requires a login. An admin can call every endpoint these tests use.
-@WithMockUser(roles = "ADMIN")
+// Sprint 3: the API now requires a login. An admin can call every endpoint these tests use. The
+// account must exist, because adding a record checks who is logged in.
+@WithMockUser(username = "admin", roles = "ADMIN")
 class ProfileApiIntegrationTest {
 
     @Autowired
@@ -58,11 +62,15 @@ class ProfileApiIntegrationTest {
     @Autowired
     private AcademicRecordRepository recordRepository;
 
+    @Autowired
+    private UserAccountRepository accountRepository;
+
     private Student ana;
     private CourseUnit poo;
 
     @BeforeEach
     void createData() {
+        accountRepository.save(new UserAccount("admin", "Administrator", "not-used", Role.ADMIN));
         Degree lei = degreeRepository.save(new Degree("LEI", "Engenharia Informática"));
         CourseUnit ip = courseUnitRepository.save(new CourseUnit("IP", "Introdução à Programação", 6, 1, 1, Set.of(lei)));
         poo = courseUnitRepository.save(new CourseUnit("POO", "Programação Orientada a Objetos", 7.5, 1, 2, Set.of(lei)));

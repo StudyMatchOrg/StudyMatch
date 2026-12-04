@@ -96,9 +96,57 @@ class AcademicRecordTest {
         AcademicRecord record = record(RecordStatus.ENROLLED, null);
         assertThat(record.hasGrade()).isFalse();
 
-        record.change("2025/2026", 2, RecordStatus.PASSED, 15);
+        record.changeGrade(15);
 
         assertThat(record.hasGrade()).isTrue();
         assertThat(record.getStatus()).isEqualTo(RecordStatus.PASSED);
+    }
+
+    // Automatic status and semester (Sprint 3 corrections)
+
+    @ParameterizedTest
+    @CsvSource(nullValues = "none", value = {"none, ENROLLED", "0, FAILED", "9, FAILED", "10, PASSED", "20, PASSED"})
+    void theStatusFollowsTheFinalGrade(Integer grade, RecordStatus expected) {
+        assertThat(RecordStatus.forGrade(grade)).isEqualTo(expected);
+        assertThat(new AcademicRecord(ANA, POO, "2025/2026", grade).getStatus()).isEqualTo(expected);
+    }
+
+    @Test
+    void aNewRecordTakesTheSemesterOfTheCourseUnit() {
+        assertThat(new AcademicRecord(ANA, POO, "2025/2026", null).getSemester()).isEqualTo(2);
+    }
+
+    @Test
+    void changingOrDeletingTheGradeRecalculatesTheStatus() {
+        AcademicRecord record = new AcademicRecord(ANA, POO, "2025/2026", 14);
+
+        record.changeGrade(9);
+        assertThat(record.getStatus()).isEqualTo(RecordStatus.FAILED);
+
+        record.removeGrade();
+        assertThat(record.getGrade()).isNull();
+        assertThat(record.getStatus()).isEqualTo(RecordStatus.ENROLLED);
+    }
+
+    @ParameterizedTest
+    @ValueSource(ints = {-1, 21})
+    void aChangedGradeMustBeOnTheScale(int grade) {
+        AcademicRecord record = new AcademicRecord(ANA, POO, "2025/2026", 14);
+
+        assertThatThrownBy(() -> record.changeGrade(grade)).isInstanceOf(BusinessRuleException.class);
+        assertThat(record.getGrade()).isEqualTo(14);
+    }
+
+    @Test
+    void clientsCanOnlySendTheSemesterAndStatusTheRecordWillGet() {
+        AcademicRecord.checkClientValues(POO, null, null, 12);
+        AcademicRecord.checkClientValues(POO, 2, RecordStatus.PASSED, 12);
+
+        assertThatThrownBy(() -> AcademicRecord.checkClientValues(POO, 1, null, 12))
+                .isInstanceOf(BusinessRuleException.class)
+                .hasMessage("The semester is taken from the course unit: POO is taught in semester 2, not 1");
+        assertThatThrownBy(() -> AcademicRecord.checkClientValues(POO, null, RecordStatus.FAILED, 12))
+                .isInstanceOf(BusinessRuleException.class)
+                .hasMessage("A FAILED record needs a grade below 10, but was 12");
     }
 }
