@@ -1,4 +1,4 @@
-import { get, post, put } from './http.js'
+import { del, get, post, put } from './http.js'
 
 // Projects are called grouping contexts in the backend (UC14).
 
@@ -16,6 +16,11 @@ export function createProject(project) {
 
 export function updateProject(id, project) {
   return put(`/api/grouping-contexts/${id}`, project)
+}
+
+// Refused (409) once groups were generated, so that saved groups stay consultable.
+export function deleteProject(id) {
+  return del(`/api/grouping-contexts/${id}`)
 }
 
 // Students enrolled in a course unit in an academic year.

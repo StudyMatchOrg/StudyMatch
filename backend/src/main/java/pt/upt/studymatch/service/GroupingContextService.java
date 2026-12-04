@@ -16,15 +16,18 @@ import pt.upt.studymatch.dto.GroupingContextResponse;
 import pt.upt.studymatch.dto.GroupingContextSummaryResponse;
 import pt.upt.studymatch.dto.StudentResponse;
 import pt.upt.studymatch.exception.BusinessRuleException;
+import pt.upt.studymatch.exception.ConflictException;
 import pt.upt.studymatch.exception.NotFoundException;
 import pt.upt.studymatch.repository.CompetencyRepository;
 import pt.upt.studymatch.repository.CourseUnitRepository;
+import pt.upt.studymatch.repository.GroupSetRepository;
 import pt.upt.studymatch.repository.GroupingContextRepository;
 import pt.upt.studymatch.security.CurrentUser;
 
 /**
  * Projects (grouping contexts, UC14): where groups are formed, with which students, group size and
- * competencies. A teacher only sees their own projects; an admin sees all of them.
+ * competencies. A teacher only sees, changes and deletes their own projects; an admin can do it
+ * for all of them.
  */
 @Service
 public class GroupingContextService {
@@ -32,15 +35,17 @@ public class GroupingContextService {
     private final GroupingContextRepository contextRepository;
     private final CourseUnitRepository courseUnitRepository;
     private final CompetencyRepository competencyRepository;
+    private final GroupSetRepository groupSetRepository;
     private final StudentService studentService;
     private final CurrentUser currentUser;
 
     public GroupingContextService(GroupingContextRepository contextRepository,
             CourseUnitRepository courseUnitRepository, CompetencyRepository competencyRepository,
-            StudentService studentService, CurrentUser currentUser) {
+            GroupSetRepository groupSetRepository, StudentService studentService, CurrentUser currentUser) {
         this.contextRepository = contextRepository;
         this.courseUnitRepository = courseUnitRepository;
         this.competencyRepository = competencyRepository;
+        this.groupSetRepository = groupSetRepository;
         this.studentService = studentService;
         this.currentUser = currentUser;
     }
@@ -88,6 +93,23 @@ public class GroupingContextService {
                 request.academicYear(), request.groupSize());
         fill(context, request);
         return GroupingContextResponse.from(context);
+    }
+
+    /**
+     * Deletes a project of the current teacher (or any project, for an admin). A project whose
+     * groups were already generated is kept, so that its saved groups stay consultable (brief
+     * section 3.1); it can only be deleted while it has no saved generations.
+     */
+    @Transactional
+    public void delete(Long id) {
+        GroupingContext context = requireVisible(id);
+        long generations = groupSetRepository.countByContextId(id);
+        if (generations > 0) {
+            throw new ConflictException("Project " + context.getName() + " has " + generations
+                    + (generations == 1 ? " saved group generation" : " saved group generations")
+                    + " and cannot be deleted, so that its groups stay consultable");
+        }
+        contextRepository.delete(context);
     }
 
     /** Students enrolled in a course unit in an academic year, to fill in a project's students. */

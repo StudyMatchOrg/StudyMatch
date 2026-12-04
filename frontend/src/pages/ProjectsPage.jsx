@@ -1,16 +1,45 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { getProjects } from '../services/projectsApi.js'
+import ConfirmDialog from '../components/ConfirmDialog.jsx'
+import { useConfirm } from '../components/useConfirm.js'
+import { deleteProject, getProjects } from '../services/projectsApi.js'
 
 export default function ProjectsPage() {
   const [projects, setProjects] = useState(null)
   const [error, setError] = useState(null)
+  const [message, setMessage] = useState(null)
+  const { confirm, request, answer } = useConfirm()
+
+  const loadProjects = useCallback(
+    () =>
+      getProjects()
+        .then(setProjects)
+        .catch((err) => setError(err.message)),
+    [],
+  )
 
   useEffect(() => {
-    getProjects()
-      .then(setProjects)
-      .catch((err) => setError(err.message))
-  }, [])
+    loadProjects()
+  }, [loadProjects])
+
+  async function handleDelete(project) {
+    const confirmed = await confirm({
+      title: `Delete ${project.name}?`,
+      message: 'The project and its list of students and competencies are deleted. This cannot be undone.',
+    })
+    if (!confirmed) {
+      return
+    }
+    setError(null)
+    setMessage(null)
+    try {
+      await deleteProject(project.id)
+      setMessage(`Project ${project.name} deleted.`)
+      await loadProjects()
+    } catch (err) {
+      setError(err.message)
+    }
+  }
 
   return (
     <>
@@ -25,6 +54,7 @@ export default function ProjectsPage() {
         matter.
       </p>
 
+      {message && <p className="alert alert-success">{message}</p>}
       {error && <p className="alert alert-error">{error}</p>}
 
       <section>
@@ -41,6 +71,7 @@ export default function ProjectsPage() {
                   <th className="number">Students</th>
                   <th>Teacher</th>
                   <th>Created</th>
+                  <th />
                 </tr>
               </thead>
               <tbody>
@@ -55,13 +86,27 @@ export default function ProjectsPage() {
                     <td className="number">{project.studentCount}</td>
                     <td>{project.ownerName}</td>
                     <td>{new Date(project.createdAt).toLocaleDateString('en-GB')}</td>
+                    <td>
+                      <button
+                        type="button"
+                        className="btn-small btn-danger"
+                        onClick={() => handleDelete(project)}
+                        aria-label={`Delete ${project.name}`}
+                      >
+                        Delete
+                      </button>
+                    </td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
         )}
+        <p className="muted small">
+          A project whose groups were already generated is kept, so that its saved groups can still be consulted.
+        </p>
       </section>
+      <ConfirmDialog request={request} onAnswer={answer} />
     </>
   )
 }
