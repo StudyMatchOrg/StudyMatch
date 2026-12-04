@@ -41,8 +41,6 @@ jobs:
           args: >
             -Dsonar.organization=studymatchorg
             -Dsonar.projectKey=StudyMatchOrg_StudyMatch
-            -Dsonar.sources=backend/src/main,frontend/src
-            -Dsonar.tests=backend/src/test
             -Dsonar.java.binaries=backend/target/classes
             -Dsonar.java.test.binaries=backend/target/test-classes
             -Dsonar.coverage.jacoco.xmlReportPaths=backend/target/site/jacoco/jacoco.xml
