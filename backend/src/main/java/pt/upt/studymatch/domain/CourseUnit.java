@@ -25,7 +25,7 @@ public class CourseUnit {
     @Column(nullable = false, unique = true, length = 20)
     private String code;
 
-    @Column(nullable = false, length = 150)
+    @Column(nullable = false, unique = true, length = 150)
     private String name;
 
     @Column(nullable = false)
@@ -61,6 +61,18 @@ public class CourseUnit {
 
     public CourseUnit(String code, String name, double ects, int curricularYear, int semester,
             Set<Degree> degrees) {
+        change(code, name, ects, curricularYear, semester, degrees);
+    }
+
+    /**
+     * Changes the course unit. Academic records keep the semester in which they were taken, so
+     * moving a course unit to another semester does not rewrite the students' history.
+     */
+    public void change(String code, String name, double ects, int curricularYear, int semester,
+            Set<Degree> degrees) {
+        if (code == null || code.isBlank() || name == null || name.isBlank()) {
+            throw new BusinessRuleException("A course unit needs a code and a name");
+        }
         if (ects <= 0) {
             throw new BusinessRuleException("ECTS must be greater than 0");
         }
@@ -73,12 +85,14 @@ public class CourseUnit {
         if (degrees == null || degrees.isEmpty()) {
             throw new BusinessRuleException("A course unit must belong to at least one degree");
         }
-        this.code = code;
-        this.name = name;
+        Set<Degree> newDegrees = new HashSet<>(degrees);
+        this.code = Names.code(code);
+        this.name = Names.clean(name);
         this.ects = ects;
         this.curricularYear = curricularYear;
         this.semester = semester;
-        this.degrees = new HashSet<>(degrees);
+        this.degrees.clear();
+        this.degrees.addAll(newDegrees);
     }
 
     public boolean belongsTo(Degree degree) {

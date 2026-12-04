@@ -14,6 +14,12 @@ public interface CourseUnitRepository extends JpaRepository<CourseUnit, Long> {
 
     boolean existsByCode(String code);
 
+    boolean existsByCodeAndIdNot(String code, Long id);
+
+    boolean existsByNameIgnoreCase(String name);
+
+    boolean existsByNameIgnoreCaseAndIdNot(String name, Long id);
+
     @Query("select cu from CourseUnit cu order by cu.curricularYear, cu.semester, cu.code")
     List<CourseUnit> findAllInCurricularOrder();
 
