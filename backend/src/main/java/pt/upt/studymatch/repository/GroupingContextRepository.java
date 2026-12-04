@@ -18,13 +18,15 @@ public interface GroupingContextRepository extends JpaRepository<GroupingContext
 
     List<GroupingContext> findByStudentsId(Long studentId);
 
-    /** Students currently enrolled in a course unit in an academic year: the usual candidates for a project. */
+    /**
+     * Students enrolled in a course unit in an academic year (with a record of it in that year, whether
+     * they already have a final grade or not): the only students who can take part in its projects.
+     */
     @Query("""
             select s from Student s
             where exists (
                 select r from AcademicRecord r
-                where r.student = s and r.courseUnit.id = :courseUnitId and r.academicYear = :academicYear
-                  and r.status = pt.upt.studymatch.domain.RecordStatus.ENROLLED)
+                where r.student = s and r.courseUnit.id = :courseUnitId and r.academicYear = :academicYear)
             order by s.name
             """)
     List<Student> findEnrolledStudents(@Param("courseUnitId") Long courseUnitId,
