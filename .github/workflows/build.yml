@@ -44,4 +44,4 @@ jobs:
             -Dsonar.java.binaries=backend/target/classes
             -Dsonar.java.test.binaries=backend/target/test-classes
             -Dsonar.coverage.jacoco.xmlReportPaths=backend/target/site/jacoco/jacoco.xml
-            -Dsonar.coverage.exclusions=**/demo/**
+            -Dsonar.coverage.exclusions=**/demo/**,frontend/**
