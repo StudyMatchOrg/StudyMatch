@@ -18,8 +18,6 @@ import org.springframework.security.oauth2.jwt.JwtDecoder;
 import org.springframework.security.oauth2.jwt.JwtEncoder;
 import org.springframework.security.oauth2.jwt.NimbusJwtDecoder;
 import org.springframework.security.oauth2.jwt.NimbusJwtEncoder;
-import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationConverter;
-import org.springframework.security.oauth2.server.resource.authentication.JwtGrantedAuthoritiesConverter;
 import org.springframework.security.web.SecurityFilterChain;
 
 /**
@@ -28,9 +26,12 @@ import org.springframework.security.web.SecurityFilterChain;
  *
  * <ul>
  *   <li>Only the health check and the login are public.</li>
- *   <li>Accounts, degrees, course units and changes to students need an ADMIN.</li>
+ *   <li>Accounts, degrees, course units and their teachers, and changes to students need an ADMIN.</li>
  *   <li>Everything else in the API needs a TEACHER. An ADMIN can do everything a TEACHER can.</li>
  * </ul>
+ *
+ * <p>Some rules depend on the course unit (e.g. only its teacher in charge can change its grades);
+ * those are checked by {@link CourseUnitAccess} in the services.
  *
  * <p>Logins return a signed token (JWT) that the frontend sends as {@code Authorization: Bearer}.
  * There are no sessions or cookies, so CSRF protection is not needed.
@@ -41,7 +42,7 @@ public class SecurityConfig {
     private static final int MIN_SECRET_BYTES = 32;
 
     @Bean
-    SecurityFilterChain securityFilterChain(HttpSecurity http, JwtAuthenticationConverter tokenConverter,
+    SecurityFilterChain securityFilterChain(HttpSecurity http, AccountTokenConverter tokenConverter,
             JsonSecurityErrors errors) throws Exception {
         http
                 .csrf(csrf -> csrf.disable())
@@ -51,6 +52,7 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.GET, "/api/health").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/auth/login").permitAll()
                         .requestMatchers("/api/accounts/**").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.PUT, "/api/course-units/*/staff").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.POST, "/api/degrees", "/api/course-units", "/api/students")
                                 .hasRole("ADMIN")
                         .requestMatchers(HttpMethod.PUT, "/api/degrees/*", "/api/course-units/*", "/api/students/*")
@@ -97,16 +99,5 @@ public class SecurityConfig {
     @Bean
     JwtDecoder jwtDecoder(SecretKey tokenSigningKey) {
         return NimbusJwtDecoder.withSecretKey(tokenSigningKey).macAlgorithm(MacAlgorithm.HS256).build();
-    }
-
-    /** Reads the account's role from the token's {@code roles} claim, e.g. ADMIN becomes ROLE_ADMIN. */
-    @Bean
-    JwtAuthenticationConverter jwtAuthenticationConverter() {
-        JwtGrantedAuthoritiesConverter roles = new JwtGrantedAuthoritiesConverter();
-        roles.setAuthoritiesClaimName(TokenService.ROLES_CLAIM);
-        roles.setAuthorityPrefix("ROLE_");
-        JwtAuthenticationConverter converter = new JwtAuthenticationConverter();
-        converter.setJwtGrantedAuthoritiesConverter(roles);
-        return converter;
     }
 }
