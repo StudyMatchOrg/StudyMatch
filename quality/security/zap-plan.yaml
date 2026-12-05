@@ -1,0 +1,109 @@
+env:
+  contexts:
+    - name: StudyMatch frontend
+      urls: ["http://localhost:5173"]
+      includePaths: ["http://localhost:5173.*"]
+    - name: StudyMatch API
+      urls: ["http://localhost:8080/api"]
+      includePaths: ["http://localhost:8080/api.*"]
+  parameters:
+    failOnError: true
+    progressToStdout: true
+jobs:
+  - type: replacer
+    parameters:
+      deleteAllRules: true
+    rules:
+      - description: Log in as the demo admin (API only)
+        url: "http://localhost:8080/api/.*"
+        matchType: req_header
+        matchString: Authorization
+        replacementString: "Bearer PASTE-AN-ADMIN-TOKEN-HERE"
+  - type: requestor
+    requests:
+      - url: "http://localhost:8080/api/health"
+        method: GET
+      - url: "http://localhost:8080/api/auth/me"
+        method: GET
+      - url: "http://localhost:8080/api/students"
+        method: GET
+      - url: "http://localhost:8080/api/students?q=ana&degreeId=1&sort=name"
+        method: GET
+      - url: "http://localhost:8080/api/students/2"
+        method: GET
+      - url: "http://localhost:8080/api/students/2/academic-records"
+        method: GET
+      - url: "http://localhost:8080/api/students/2/assessments"
+        method: GET
+      - url: "http://localhost:8080/api/students/2/profile"
+        method: GET
+      - url: "http://localhost:8080/api/degrees"
+        method: GET
+      - url: "http://localhost:8080/api/course-units"
+        method: GET
+      - url: "http://localhost:8080/api/course-units?code=A&name=dados&semester=1"
+        method: GET
+      - url: "http://localhost:8080/api/competencies"
+        method: GET
+      - url: "http://localhost:8080/api/course-unit-competencies"
+        method: GET
+      - url: "http://localhost:8080/api/accounts"
+        method: GET
+      - url: "http://localhost:8080/api/grouping-contexts"
+        method: GET
+      - url: "http://localhost:8080/api/grouping-contexts/1"
+        method: GET
+      - url: "http://localhost:8080/api/grouping-contexts/1/group-sets"
+        method: GET
+      - url: "http://localhost:8080/api/grouping-contexts/candidates?courseUnitId=4&academicYear=2026/2027"
+        method: GET
+      - url: "http://localhost:8080/api/grouping-strategies"
+        method: GET
+      - url: "http://localhost:8080/api/group-sets/1"
+        method: GET
+      - url: "http://localhost:8080/api/group-sets/1/export"
+        method: GET
+      - url: "http://localhost:8080/api/assessment-events?from=2026-12-01&to=2027-01-31"
+        method: GET
+      - url: "http://localhost:8080/api/assessment-events/upcoming?limit=5"
+        method: GET
+      - url: "http://localhost:8080/api/assessment-events/history?limit=5"
+        method: GET
+      - url: "http://localhost:8080/api/assessment-events/course-units"
+        method: GET
+      - url: "http://localhost:8080/api/assessment-events/1"
+        method: GET
+      - url: "http://localhost:8080/api/auth/login"
+        method: POST
+        headers: ["Content-Type: application/json"]
+        data: '{"username":"teacher","password":"wrong-password"}'
+  - type: spider
+    parameters:
+      context: StudyMatch frontend
+      maxDuration: 3
+  - type: passiveScan-wait
+    parameters:
+      maxDuration: 5
+  - type: activeScan
+    parameters:
+      context: StudyMatch API
+      maxScanDurationInMins: 15
+  - type: activeScan
+    parameters:
+      context: StudyMatch frontend
+      maxScanDurationInMins: 5
+  - type: passiveScan-wait
+    parameters:
+      maxDuration: 5
+  - type: report
+    parameters:
+      template: traditional-html
+      reportDir: "."
+      reportFile: zap-report.html
+      reportTitle: StudyMatch – OWASP ZAP scan
+  - type: report
+    parameters:
+      template: traditional-json
+      reportDir: "."
+      reportFile: zap-report.json
+      reportTitle: StudyMatch – OWASP ZAP scan
