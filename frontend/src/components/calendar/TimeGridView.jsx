@@ -146,6 +146,7 @@ export default function TimeGridView({ days, today, now, events, onCreate, onOpe
         {days.map((day) => (
           <div
             key={day}
+            role="presentation"
             className={`cal-tg-allday-cell${dropTarget === `${day}-all` ? ' drop-target' : ''}`}
             onClick={(clickEvent) => clickEvent.target === clickEvent.currentTarget && onCreate(day)}
             onDragOver={(dragEvent) => {
@@ -174,6 +175,7 @@ export default function TimeGridView({ days, today, now, events, onCreate, onOpe
           {days.map((day) => (
             <div
               key={day}
+              role="presentation"
               className={`cal-tg-column${day === today ? ' today' : ''}${dropTarget === day ? ' drop-target' : ''}`}
               style={{ backgroundSize: `100% ${HOUR_HEIGHT}px` }}
               onClick={(clickEvent) => createAt(clickEvent, day)}

@@ -239,12 +239,12 @@ export default function CalendarPage() {
   function moveEvent(eventId, target) {
     const event = events.find((candidate) => candidate.id === eventId)
     if (event) {
-      change(eventId, moved(event, target), (e) => `${e.title} moved to ${formatLong(target.date)}.`)
+      void change(eventId, moved(event, target), (e) => `${e.title} moved to ${formatLong(target.date)}.`)
     }
   }
 
   function resizeEvent(eventId, endTime) {
-    change(eventId, { endTime }, (e) => `${e.title} now ends at ${endTime}.`)
+    void change(eventId, { endTime }, (e) => `${e.title} now ends at ${endTime}.`)
   }
 
   const degrees = [

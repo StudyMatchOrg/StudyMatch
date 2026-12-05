@@ -1,9 +1,11 @@
 package pt.upt.studymatch.domain;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
+import java.util.Objects;
 import java.util.Random;
 
 /**
@@ -23,7 +25,7 @@ import java.util.Random;
  */
 public final class BalancedGroupingStrategy implements GroupingStrategy {
 
-    public static final String CODE = "BALANCED";
+    public static final String STRATEGY_CODE = "BALANCED";
 
     /** Safety limit; in practice the search stops much earlier because no swap improves. */
     static final int MAX_SWAPS = 1_000;
@@ -32,7 +34,7 @@ public final class BalancedGroupingStrategy implements GroupingStrategy {
 
     @Override
     public String code() {
-        return CODE;
+        return STRATEGY_CODE;
     }
 
     @Override
@@ -115,5 +117,24 @@ public final class BalancedGroupingStrategy implements GroupingStrategy {
     }
 
     private record Swap(int groupA, int memberA, int groupB, int memberB, double[] scores) {
+
+        @Override
+        public boolean equals(Object other) {
+            return other instanceof Swap swap
+                    && groupA == swap.groupA && memberA == swap.memberA
+                    && groupB == swap.groupB && memberB == swap.memberB
+                    && Arrays.equals(scores, swap.scores);
+        }
+
+        @Override
+        public int hashCode() {
+            return 31 * Objects.hash(groupA, memberA, groupB, memberB) + Arrays.hashCode(scores);
+        }
+
+        @Override
+        public String toString() {
+            return "Swap[groupA=" + groupA + ", memberA=" + memberA + ", groupB=" + groupB
+                    + ", memberB=" + memberB + ", scores=" + Arrays.toString(scores) + "]";
+        }
     }
 }

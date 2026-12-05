@@ -17,7 +17,7 @@ import pt.upt.studymatch.exception.BusinessRuleException;
 @Entity
 public class UserAccount {
 
-    private static final Pattern USERNAME = Pattern.compile("[a-z0-9._-]{3,30}");
+    private static final Pattern USERNAME_FORMAT = Pattern.compile("[a-z0-9._-]{3,30}");
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -41,7 +41,7 @@ public class UserAccount {
     }
 
     public UserAccount(String username, String displayName, String passwordHash, Role role) {
-        if (username == null || !USERNAME.matcher(username).matches()) {
+        if (username == null || !USERNAME_FORMAT.matcher(username).matches()) {
             throw new BusinessRuleException(
                     "Username must have 3 to 30 characters: lowercase letters, digits, '.', '_' or '-'");
         }

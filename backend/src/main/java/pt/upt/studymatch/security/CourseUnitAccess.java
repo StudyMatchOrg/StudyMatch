@@ -58,7 +58,7 @@ public class CourseUnitAccess {
 
     /** The course units whose teaching data the account can see. */
     public TeachingScope scopeOf(UserAccount account) {
-        return account.isAdmin() ? TeachingScope.ALL
+        return account.isAdmin() ? TeachingScope.EVERY_COURSE_UNIT
                 : new TeachingScope(false, courseUnitRepository.findIdsTaughtBy(account.getId()));
     }
 }
