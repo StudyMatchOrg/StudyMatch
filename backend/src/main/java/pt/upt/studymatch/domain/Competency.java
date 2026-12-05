@@ -17,7 +17,7 @@ import pt.upt.studymatch.exception.BusinessRuleException;
 @Entity
 public class Competency {
 
-    private static final Pattern CODE = Pattern.compile("[A-Z0-9_]{2,20}");
+    private static final Pattern CODE_FORMAT = Pattern.compile("[A-Z0-9_]{2,20}");
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -46,7 +46,7 @@ public class Competency {
      */
     public void change(String code, String name, String description) {
         String cleanCode = code == null ? null : code.strip();
-        if (cleanCode == null || !CODE.matcher(cleanCode).matches()) {
+        if (cleanCode == null || !CODE_FORMAT.matcher(cleanCode).matches()) {
             throw new BusinessRuleException(
                     "Competency code must have 2 to 20 characters: capital letters, digits or '_', but was " + code);
         }

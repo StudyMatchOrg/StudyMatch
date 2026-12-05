@@ -8,7 +8,7 @@ import java.util.Set;
  */
 public record TeachingScope(boolean all, Set<Long> courseUnitIds) {
 
-    public static final TeachingScope ALL = new TeachingScope(true, Set.of());
+    public static final TeachingScope EVERY_COURSE_UNIT = new TeachingScope(true, Set.of());
 
     public TeachingScope {
         courseUnitIds = Set.copyOf(courseUnitIds);

@@ -173,7 +173,6 @@ export default function AcademicHistorySection({ studentId, onChange }) {
                           value={editing.grade}
                           onChange={(event) => setEditing({ ...editing, grade: event.target.value })}
                           required
-                          autoFocus
                         />
                         <button type="submit" className="btn-small">
                           Save

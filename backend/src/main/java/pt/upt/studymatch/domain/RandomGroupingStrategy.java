@@ -11,11 +11,11 @@ import java.util.Random;
  */
 public final class RandomGroupingStrategy implements GroupingStrategy {
 
-    public static final String CODE = "RANDOM";
+    public static final String STRATEGY_CODE = "RANDOM";
 
     @Override
     public String code() {
-        return CODE;
+        return STRATEGY_CODE;
     }
 
     @Override

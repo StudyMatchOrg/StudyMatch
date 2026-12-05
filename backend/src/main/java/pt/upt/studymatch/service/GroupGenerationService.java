@@ -89,7 +89,7 @@ public class GroupGenerationService {
     }
 
     private static GroupingStrategy strategy(String code) {
-        String wanted = code == null || code.isBlank() ? BalancedGroupingStrategy.CODE : code.trim().toUpperCase();
+        String wanted = code == null || code.isBlank() ? BalancedGroupingStrategy.STRATEGY_CODE : code.trim().toUpperCase();
         return STRATEGIES.stream()
                 .filter(s -> s.code().equals(wanted))
                 .findFirst()

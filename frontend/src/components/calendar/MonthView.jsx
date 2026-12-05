@@ -56,6 +56,7 @@ export default function MonthView({ date, today, events, onCreate, onOpen, onMov
               <div
                 key={day}
                 role="gridcell"
+                tabIndex={-1}
                 aria-label={formatLong(day)}
                 className={classes.filter(Boolean).join(' ')}
                 onClick={(clickEvent) => clickEvent.target === clickEvent.currentTarget && onCreate(day)}

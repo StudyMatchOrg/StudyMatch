@@ -97,7 +97,7 @@ export default function StructurePage() {
     event.preventDefault()
     const body = { code: degree.code, name: degree.name }
     const code = degree.code.trim().toUpperCase()
-    save(
+    void save(
       () => (degree.id ? updateDegree(degree.id, body) : createDegree(body)),
       degree.id ? `Degree ${code} saved.` : `Degree ${code} created.`,
       () => setDegree(EMPTY_DEGREE),
@@ -105,7 +105,7 @@ export default function StructurePage() {
   }
 
   function handleDeleteDegree(d) {
-    remove(`degree ${d.code}`, 'A degree can only be deleted while no students or course units use it.', () =>
+    void remove(`degree ${d.code}`, 'A degree can only be deleted while no students or course units use it.', () =>
       deleteDegree(d.id),
     )
   }
@@ -123,7 +123,7 @@ export default function StructurePage() {
       degreeIds: courseUnit.degreeIds,
     }
     const code = courseUnit.code.trim().toUpperCase()
-    save(
+    void save(
       () => (courseUnit.id ? updateCourseUnit(courseUnit.id, body) : createCourseUnit(body)),
       courseUnit.id ? `Course unit ${code} saved.` : `Course unit ${code} created.`,
       () => setCourseUnit(EMPTY_COURSE_UNIT),
@@ -131,7 +131,7 @@ export default function StructurePage() {
   }
 
   function handleDeleteCourseUnit(unit) {
-    remove(
+    void remove(
       `course unit ${unit.code}`,
       'A course unit can only be deleted while no academic records, weights, projects or assessments use it.',
       () => deleteCourseUnit(unit.id),
@@ -153,7 +153,7 @@ export default function StructurePage() {
   }
 
   function handleSaveStaff(coordinatorId, teacherIds) {
-    save(
+    void save(
       () => updateCourseUnitStaff(staffUnit.id, coordinatorId, teacherIds),
       `Teachers of ${staffUnit.code} saved.`,
       () => setStaffUnit(null),

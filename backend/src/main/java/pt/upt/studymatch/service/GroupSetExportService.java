@@ -71,7 +71,7 @@ public class GroupSetExportService {
                 .replaceAll("\\p{M}", "")
                 .toLowerCase(Locale.ROOT)
                 .replaceAll("[^a-z0-9]+", "-")
-                .replaceAll("(^-|-$)", "");
+                .replaceAll("(?:^-)|(?:-$)", "");
         return "groups-" + project + "-" + set.getId() + ".csv";
     }
 
