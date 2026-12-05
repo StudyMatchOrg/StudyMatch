@@ -95,10 +95,42 @@ class ImportApiIntegrationTest {
                 .andExpect(jsonPath("$.rejected[0].message").value("Course unit RC is not part of the degree LIG"))
                 .andExpect(jsonPath("$.rejected[1].message").value("Grade must be between 0 and 20, but was 23"))
                 .andExpect(jsonPath("$.rejected[2].message").value("Unknown student number 99999"))
-                .andExpect(jsonPath("$.rejected[3].message").value("There is already a record for IP in 2026/2027, semester 1"))
+                .andExpect(jsonPath("$.rejected[3].message").value("There is already a record for IP in 2026/2027"))
                 .andExpect(jsonPath("$.rejected[4].message").value("Unknown status 'APROVADO': use PASSED, FAILED or ENROLLED"));
 
         assertThat(recordRepository.findByStudentInOrder(carla.getId())).hasSize(1);
+    }
+
+    @Test
+    void theSemesterAndStatusAreCalculatedAndCannotBeChosen() throws Exception {
+        String content = """
+                studentNumber,courseUnitCode,academicYear,semester,status,grade
+                53015,IP,2026/2027,2,PASSED,14
+                53015,IP,2025/2026,1,PASSED,8
+                53015,IP,2024/2025,,,9
+                """;
+
+        mockMvc.perform(multipart(URL).file(csv(content)))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.imported").value(1))
+                .andExpect(jsonPath("$.rejected[0].message")
+                        .value("The semester is taken from the course unit: IP is taught in semester 1, not 2"))
+                .andExpect(jsonPath("$.rejected[1].message").value("A PASSED record needs a grade of at least 10, but was 8"));
+
+        assertThat(recordRepository.findByStudentInOrder(carla.getId()))
+                .singleElement()
+                .satisfies(record -> {
+                    assertThat(record.getSemester()).isEqualTo(1);
+                    assertThat(record.getStatus()).isEqualTo(pt.upt.studymatch.domain.RecordStatus.FAILED);
+                });
+    }
+
+    @Test
+    @WithMockUser(roles = "TEACHER")
+    void onlyAdminsCanImport() throws Exception {
+        mockMvc.perform(multipart(URL).file(csv("studentNumber,courseUnitCode,academicYear,grade\n53015,IP,2026/2027,14\n")))
+                .andExpect(status().isForbidden());
+        assertThat(recordRepository.count()).isZero();
     }
 
     @Test

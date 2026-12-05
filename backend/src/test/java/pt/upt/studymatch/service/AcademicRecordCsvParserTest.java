@@ -71,6 +71,17 @@ class AcademicRecordCsvParserTest {
     void missingColumnsAreNamed() {
         assertThatThrownBy(() -> parser.parse("studentNumber,courseUnitCode,grade\n52031,IP,17\n"))
                 .isInstanceOf(BusinessRuleException.class)
-                .hasMessageStartingWith("Missing columns: academicYear, semester, status");
+                .hasMessageStartingWith("Missing columns: academicYear.");
+    }
+
+    @Test
+    void semesterAndStatusColumnsAreOptional() {
+        Result result = parser.parse("studentNumber,courseUnitCode,academicYear,grade\n52031,IP,2025/2026,17\n"
+                + "52031,AED,2026/2027,\n");
+
+        assertThat(result.errors()).isEmpty();
+        assertThat(result.rows()).containsExactly(
+                new Row(2, "52031", "IP", "2025/2026", null, null, 17),
+                new Row(3, "52031", "AED", "2026/2027", null, null, null));
     }
 }

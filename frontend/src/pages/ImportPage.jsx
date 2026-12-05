@@ -6,9 +6,9 @@ const COLUMNS = [
   ['studentNumber', 'Number of an existing student', '52031'],
   ['courseUnitCode', 'Course unit of the student’s degree', 'POO'],
   ['academicYear', 'Two consecutive years', '2025/2026'],
-  ['semester', '1 or 2', '2'],
-  ['status', 'PASSED, FAILED or ENROLLED', 'PASSED'],
-  ['grade', '0–20; empty when ENROLLED', '15'],
+  ['grade', 'Final grade 0–20; empty while the student is still enrolled', '15'],
+  ['semester', 'Optional: it comes from the course unit, so if given it must match', '2'],
+  ['status', 'Optional: it is calculated from the grade, so if given it must match', 'PASSED'],
 ]
 
 export default function ImportPage() {

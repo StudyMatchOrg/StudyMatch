@@ -13,10 +13,14 @@ import pt.upt.studymatch.exception.BusinessRuleException;
  * order; columns are separated by commas or by semicolons (as exported by Excel in Portugal).
  *
  * <pre>
- * studentNumber,courseUnitCode,academicYear,semester,status,grade
- * 52031,IP,2025/2026,1,PASSED,17
- * 52031,AED,2026/2027,1,ENROLLED,
+ * studentNumber,courseUnitCode,academicYear,grade
+ * 52031,IP,2025/2026,17
+ * 52031,AED,2026/2027,
  * </pre>
+ *
+ * <p>An empty grade means the student is enrolled without a final grade yet. The semester comes from
+ * the course unit and the status from the grade; files may still have {@code semester} and
+ * {@code status} columns, but their values must then match.
  *
  * <p>Problems with the file as a whole (empty, missing columns) throw {@link BusinessRuleException}.
  * Problems with a single line are reported in {@link Result#errors()} so the other lines can still
@@ -25,11 +29,16 @@ import pt.upt.studymatch.exception.BusinessRuleException;
  */
 public final class AcademicRecordCsvParser {
 
-    public static final List<String> COLUMNS =
-            List.of("studentNumber", "courseUnitCode", "academicYear", "semester", "status", "grade");
+    public static final List<String> COLUMNS = List.of("studentNumber", "courseUnitCode", "academicYear", "grade");
 
-    /** A line that could be read. {@code line} is the line number in the file, counting the header as 1. */
-    public record Row(int line, String studentNumber, String courseUnitCode, String academicYear, int semester,
+    /** Columns that may be present, but are not needed: their values are calculated. */
+    public static final List<String> OPTIONAL_COLUMNS = List.of("semester", "status");
+
+    /**
+     * A line that could be read. {@code line} is the line number in the file, counting the header as 1.
+     * {@code semester} and {@code status} are {@code null} when the file does not give them.
+     */
+    public record Row(int line, String studentNumber, String courseUnitCode, String academicYear, Integer semester,
             RecordStatus status, Integer grade) {
     }
 
@@ -87,19 +96,27 @@ public final class AcademicRecordCsvParser {
             throw new BusinessRuleException("Missing columns: " + String.join(", ", missing)
                     + ". The header must contain " + String.join(", ", COLUMNS));
         }
+        for (String column : OPTIONAL_COLUMNS) {
+            Integer index = found.get(column.toLowerCase(Locale.ROOT));
+            if (index != null) {
+                indexes.put(column, index);
+            }
+        }
         return indexes;
     }
 
     private static Row parseRow(int line, String[] cells, Map<String, Integer> columns) {
         int needed = columns.values().stream().mapToInt(Integer::intValue).max().orElse(0) + 1;
         if (cells.length < needed) {
-            throw new IllegalArgumentException("Expected " + COLUMNS.size() + " columns but found " + cells.length);
+            throw new IllegalArgumentException("Expected " + columns.size() + " columns but found " + cells.length);
         }
         String studentNumber = required(cells, columns, "studentNumber");
         String courseUnitCode = required(cells, columns, "courseUnitCode").toUpperCase(Locale.ROOT);
         String academicYear = required(cells, columns, "academicYear");
-        int semester = integer(required(cells, columns, "semester"), "semester");
-        RecordStatus status = status(required(cells, columns, "status"));
+        String semesterText = optional(cells, columns, "semester");
+        Integer semester = semesterText.isEmpty() ? null : integer(semesterText, "semester");
+        String statusText = optional(cells, columns, "status");
+        RecordStatus status = statusText.isEmpty() ? null : status(statusText);
         String gradeText = cell(cells, columns, "grade");
         Integer grade = gradeText.isEmpty() ? null : integer(gradeText, "grade");
         return new Row(line, studentNumber, courseUnitCode, academicYear, semester, status, grade);
@@ -107,6 +124,10 @@ public final class AcademicRecordCsvParser {
 
     private static String cell(String[] cells, Map<String, Integer> columns, String column) {
         return cells[columns.get(column)].trim();
+    }
+
+    private static String optional(String[] cells, Map<String, Integer> columns, String column) {
+        return columns.containsKey(column) ? cell(cells, columns, column) : "";
     }
 
     private static String required(String[] cells, Map<String, Integer> columns, String column) {
