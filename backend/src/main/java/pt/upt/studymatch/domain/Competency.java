@@ -11,7 +11,8 @@ import pt.upt.studymatch.exception.BusinessRuleException;
 
 /**
  * Something a student can be good at, e.g. Programming or Databases. Competencies are data,
- * not hard-coded, so new ones can be added without changing the code.
+ * not hard-coded, so new ones can be added without changing the code. They form one catalogue
+ * for the whole application, managed by admins; codes and names are unique.
  */
 @Entity
 public class Competency {
@@ -25,7 +26,7 @@ public class Competency {
     @Column(nullable = false, unique = true, length = 20)
     private String code;
 
-    @Column(nullable = false, length = 100)
+    @Column(nullable = false, unique = true, length = 100)
     private String name;
 
     @Column(length = 300)
@@ -36,20 +37,24 @@ public class Competency {
     }
 
     public Competency(String code, String name, String description) {
-        if (code == null || !CODE.matcher(code).matches()) {
+        change(code, name, description);
+    }
+
+    /**
+     * Changes the code, name and description. Saved groups keep a copy of the competency's code
+     * and name, so earlier generations still show what they were generated with.
+     */
+    public void change(String code, String name, String description) {
+        String cleanCode = code == null ? null : code.strip();
+        if (cleanCode == null || !CODE.matcher(cleanCode).matches()) {
             throw new BusinessRuleException(
                     "Competency code must have 2 to 20 characters: capital letters, digits or '_', but was " + code);
         }
-        this.code = code;
-        change(name, description);
-    }
-
-    /** The code identifies the competency and does not change; the name and description can. */
-    public void change(String name, String description) {
         if (name == null || name.isBlank()) {
             throw new BusinessRuleException("A competency needs a name");
         }
-        this.name = name.trim();
+        this.code = cleanCode;
+        this.name = Names.clean(name);
         this.description = description == null || description.isBlank() ? null : description.trim();
     }
 

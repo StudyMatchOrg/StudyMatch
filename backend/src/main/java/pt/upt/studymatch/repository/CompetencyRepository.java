@@ -14,4 +14,10 @@ public interface CompetencyRepository extends JpaRepository<Competency, Long> {
     Optional<Competency> findByCode(String code);
 
     boolean existsByCode(String code);
+
+    boolean existsByCodeAndIdNot(String code, Long id);
+
+    boolean existsByNameIgnoreCase(String name);
+
+    boolean existsByNameIgnoreCaseAndIdNot(String name, Long id);
 }

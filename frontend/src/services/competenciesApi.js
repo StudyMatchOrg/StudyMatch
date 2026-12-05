@@ -8,14 +8,22 @@ export function getCourseUnitCompetencies(courseUnitId) {
   return get(courseUnitId ? `/api/course-unit-competencies?courseUnitId=${courseUnitId}` : '/api/course-unit-competencies')
 }
 
+// Admin only.
 export function createCompetency(competency) {
   return post('/api/competencies', competency)
 }
 
-// Only the name and description can change; the code is fixed.
+// Admin only: the code, name and description (codes and names are unique).
 export function updateCompetency(id, change) {
   return put(`/api/competencies/${id}`, change)
 }
+
+// Admin only. Refused while weights, initial assessments or projects still use the competency.
+export function deleteCompetency(id) {
+  return del(`/api/competencies/${id}`)
+}
+
+// The weights of a course unit: an admin or its teacher in charge.
 
 export function linkCourseUnit(courseUnitId, competencyId, weight) {
   return post('/api/course-unit-competencies', { courseUnitId, competencyId, weight })
