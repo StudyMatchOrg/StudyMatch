@@ -45,13 +45,26 @@ public class UserAccount {
             throw new BusinessRuleException(
                     "Username must have 3 to 30 characters: lowercase letters, digits, '.', '_' or '-'");
         }
-        if (role == null) {
+        this.username = username;
+        this.passwordHash = passwordHash;
+        change(displayName, role);
+    }
+
+    /** Changes the name shown in the application and the role. The username never changes. */
+    public void change(String newDisplayName, Role newRole) {
+        if (newDisplayName == null || newDisplayName.isBlank()) {
+            throw new BusinessRuleException("An account needs a name");
+        }
+        if (newRole == null) {
             throw new BusinessRuleException("Role is required");
         }
-        this.username = username;
-        this.displayName = displayName;
-        this.passwordHash = passwordHash;
-        this.role = role;
+        this.displayName = newDisplayName.trim();
+        this.role = newRole;
+    }
+
+    /** Replaces the password; only its BCrypt hash is stored. */
+    public void changePasswordHash(String newPasswordHash) {
+        this.passwordHash = newPasswordHash;
     }
 
     public boolean isAdmin() {
