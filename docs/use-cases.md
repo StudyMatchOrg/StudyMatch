@@ -10,8 +10,9 @@ perfil do estudante, cold start e contexto de agrupamento) e incluem propostas d
 | Ator | Descrição |
 |---|---|
 | **Utilizador** | Qualquer pessoa com conta no sistema. Generaliza os restantes atores. |
-| **Admin** | Gere contas, a estrutura académica (cursos e cadeiras) e os estudantes. Pode também fazer tudo o que o Professor faz. |
-| **Professor** | Gere a informação académica dos estudantes, consulta perfis, define projetos e forma grupos. |
+| **Admin** | Gere contas, a estrutura académica (cursos e cadeiras, e quem as leciona), o catálogo de competências, os estudantes e as cadeiras do seu histórico. Pode também fazer tudo o que o Professor faz. |
+| **Professor** | Consulta perfis, define projetos, forma grupos e gere o calendário de avaliações das cadeiras que leciona. |
+| **Professor regente** | Professor responsável por uma cadeira: além do que o Professor faz, altera e apaga as notas e os pesos das competências **dessa** cadeira. Ser apenas docente da cadeira não chega. |
 
 ---
 
@@ -35,6 +36,8 @@ perfil do estudante, cold start e contexto de agrupamento) e incluem propostas d
 | 14 | Definir Projeto (Contexto de Agrupamento) | Professor |
 | 15 | Importar Histórico Académico *(proposta da equipa)* | Professor |
 | 16 | Pesquisar e Filtrar Estudantes *(proposta da equipa)* | Utilizador |
+| 17 | Gerir Calendário de Avaliações | Professor |
+| 18 | Atribuir Professores às Cadeiras | Admin |
 
 ---
 
@@ -47,6 +50,8 @@ perfil do estudante, cold start e contexto de agrupamento) e incluem propostas d
 | **Cenário Alternativo** | **As credenciais do novo utilizador já estão em uso:**<br>1. O sistema apresenta um aviso. |
 | **Regras de Negócio / Restrições** | • Só o Admin pode registar contas.<br>• O username é único e tem 3 a 30 caracteres (letras minúsculas, dígitos, ".", "_" ou "-").<br>• Os campos obrigatórios têm de estar preenchidos.<br>• O tipo de conta é ADMIN ou TEACHER (Professor).<br>• A palavra-passe tem pelo menos 8 caracteres e nunca é guardada em texto simples, apenas o seu hash (BCrypt). |
 | **Conceitos do Domínio** | Conta, Tipo de Conta, Admin, Professor, Credenciais. |
+
+> **Nota (correções do Sprint 3):** o Admin também edita contas (nome, tipo e, se quiser, uma nova palavra-passe; o username não muda) e apaga-as, com confirmação. Há sempre pelo menos um Admin: o último não pode ser apagado nem passar a Professor. Ninguém apaga a própria conta nem muda o próprio tipo. Uma conta ainda em uso (projetos, grupos gerados, cadeiras que leciona) não é apagada. A palavra-passe e o hash nunca são mostrados.
 
 ---
 
@@ -72,6 +77,8 @@ perfil do estudante, cold start e contexto de agrupamento) e incluem propostas d
 | **Regras de Negócio / Restrições** | • Só o Admin pode registar cursos.<br>• O código/nome do curso é único.<br>• Nome e código são obrigatórios. |
 | **Conceitos do Domínio** | Curso |
 
+> **Nota (correções do Sprint 3):** o Admin também edita e apaga cursos. O código e o nome são únicos, cada um por si (sem distinguir maiúsculas nem espaços a mais), também ao editar. Um curso com estudantes, cadeiras ou avaliações no calendário não é apagado: o sistema explica o que ainda o usa.
+
 ---
 
 ## 4. Ver Cursos
@@ -96,6 +103,8 @@ perfil do estudante, cold start e contexto de agrupamento) e incluem propostas d
 | **Regras de Negócio / Restrições** | • Só o Admin pode registar cadeiras.<br>• O código da cadeira é único.<br>• Cada cadeira pertence a pelo menos um curso.<br>• Os ECTS são positivos e o semestre é 1 ou 2. |
 | **Conceitos do Domínio** | Cadeira, Curso |
 
+> **Nota (correções do Sprint 3):** o Admin também edita e apaga cadeiras. O código e o nome são únicos, cada um por si, também ao editar. Os registos académicos guardam o semestre em que foram feitos, por isso mudar o semestre de uma cadeira não reescreve o histórico. Não se pode retirar um curso a uma cadeira enquanto houver registos de estudantes desse curso nela. Uma cadeira com registos, pesos de competências, projetos ou avaliações no calendário não é apagada. Quem leciona cada cadeira é definido no UC18.
+
 ---
 
 ## 6. Ver Cadeiras
@@ -107,6 +116,8 @@ perfil do estudante, cold start e contexto de agrupamento) e incluem propostas d
 | **Cenário Alternativo** | **Não existem cadeiras registadas:**<br>1. O sistema apresenta um aviso. |
 | **Regras de Negócio / Restrições** | • Qualquer utilizador autenticado pode consultar.<br>• A listagem pode ser filtrada por curso.<br>• A operação é só de leitura. |
 | **Conceitos do Domínio** | Cadeira, Curso |
+
+> **Nota (correções do Sprint 3):** a tabela de cadeiras tem filtros que se combinam (todos têm de ser cumpridos): código e nome (parte do texto, sem distinguir maiúsculas nem acentos), curso, ECTS, ano curricular e semestre. Campos vazios não filtram; "Clear filters" repõe a lista e, sem resultados, o sistema indica-o.
 
 ---
 
@@ -153,11 +164,11 @@ perfil do estudante, cold start e contexto de agrupamento) e incluem propostas d
 
 | Campo | Detalhes |
 | :--- | :--- |
-| **Ator** | Professor |
-| **Descrição** | 1. O caso de uso inicia quando o Professor abre o histórico académico de um estudante.<br>2. O Sistema apresenta os registos existentes, por ano letivo e semestre.<br>3. O Professor escolhe adicionar um registo, ou alterar ou apagar um existente.<br>4. O Sistema pede a cadeira, o ano letivo, o semestre, o estado e a nota.<br>5. O Professor insere os dados.<br>6. O Sistema guarda o registo e atualiza o perfil do estudante. |
-| **Cenário Alternativo** | **1. A nota está fora do intervalo 0–20 ou não corresponde ao estado:**<br>&nbsp;&nbsp;&nbsp;&nbsp;1. O sistema apresenta um aviso.<br>**2. Já existe um registo da mesma cadeira no mesmo ano letivo e semestre:**<br>&nbsp;&nbsp;&nbsp;&nbsp;1. O sistema apresenta um aviso. |
-| **Regras de Negócio / Restrições** | • Um estudante pode ter vários registos da mesma cadeira (repetição ou melhoria de nota).<br>• Aprovado ⇒ nota ≥ 10; reprovado ⇒ nota < 10; inscrito ⇒ sem nota.<br>• A cadeira tem de pertencer ao curso do estudante.<br>• O ano letivo tem a forma 2025/2026. |
-| **Conceitos do Domínio** | Registo Académico, Cadeira, Estudante |
+| **Ator** | Admin (inscrições) e Professor regente (notas) |
+| **Descrição** | 1. O caso de uso inicia quando o Utilizador abre o histórico académico de um estudante.<br>2. O Sistema apresenta os registos existentes, por ano letivo e semestre, com o estado de cada um.<br>3. O Admin adiciona uma cadeira ao histórico: escolhe a cadeira e o ano letivo e, se já existir, a nota final. O Sistema obtém o semestre da cadeira e calcula o estado.<br>4. O Admin ou o regente da cadeira de um registo lança, altera ou apaga a sua nota final, com confirmação ao apagar.<br>5. O Sistema recalcula o estado, guarda o registo e atualiza o perfil do estudante. |
+| **Cenário Alternativo** | **1. A nota está fora do intervalo 0–20:**<br>&nbsp;&nbsp;&nbsp;&nbsp;1. O sistema apresenta um aviso.<br>**2. Já existe um registo da mesma cadeira no mesmo ano letivo:**<br>&nbsp;&nbsp;&nbsp;&nbsp;1. O sistema apresenta um aviso.<br>**3. O Professor não é regente da cadeira do registo:**<br>&nbsp;&nbsp;&nbsp;&nbsp;1. O sistema não mostra as ações e recusa o pedido (403).<br>**4. O Admin remove uma cadeira do histórico:**<br>&nbsp;&nbsp;&nbsp;&nbsp;1. O sistema pede confirmação e remove a inscrição com a sua nota. |
+| **Regras de Negócio / Restrições** | • Só o Admin adiciona ou remove cadeiras do histórico de um estudante (também por importação CSV, UC15).<br>• O estado é sempre calculado: sem nota final ⇒ inscrito; nota ≥ 10 ⇒ aprovado; nota < 10 ⇒ reprovado. Não pode ser escolhido.<br>• O semestre vem da cadeira; um registo antigo mantém o seu semestre.<br>• Apagar a nota final volta a pôr o estudante como inscrito.<br>• Um estudante pode ter vários registos da mesma cadeira em anos diferentes (repetição ou melhoria de nota).<br>• A cadeira tem de pertencer ao curso do estudante.<br>• O ano letivo tem a forma 2025/2026. |
+| **Conceitos do Domínio** | Registo Académico, Cadeira, Estudante, Regente |
 
 ---
 
@@ -165,13 +176,11 @@ perfil do estudante, cold start e contexto de agrupamento) e incluem propostas d
 
 | Campo | Detalhes |
 | :--- | :--- |
-| **Ator** | Professor |
-| **Descrição** | 1. O caso de uso inicia quando o Professor seleciona a opção *Competências*.<br>2. O Sistema apresenta as competências existentes (ex.: Programação, Bases de Dados, Resolução de Problemas).<br>3. O Professor cria uma competência ou seleciona uma cadeira.<br>4. Para a cadeira, o Professor associa competências e indica o peso de cada uma (maior que 0 e no máximo 1).<br>5. O Sistema guarda as associações. |
-| **Cenário Alternativo** | **1. O peso está fora do intervalo:**<br>&nbsp;&nbsp;&nbsp;&nbsp;1. O sistema apresenta um aviso.<br>**2. A competência já está associada à cadeira:**<br>&nbsp;&nbsp;&nbsp;&nbsp;1. O sistema apresenta um aviso. |
-| **Regras de Negócio / Restrições** | • As competências são configuráveis, não fixas no código.<br>• Uma cadeira pode desenvolver várias competências, e uma competência pode vir de várias cadeiras.<br>• Alterar os pesos atualiza os perfis calculados. |
-| **Conceitos do Domínio** | Competência, Cadeira, Peso da Competência |
-
-> **Nota:** Desde o Sprint 3 as competências e os pesos são editados no ecrã *Competencies*: criar e renomear competências, associar uma cadeira com um peso, mudar o peso e remover a associação. O código da competência não muda.
+| **Ator** | Admin (catálogo) e Professor regente (pesos da sua cadeira) |
+| **Descrição** | 1. O caso de uso inicia quando o Utilizador seleciona a opção *Competências*.<br>2. O Sistema apresenta o catálogo de competências (ex.: Programação, Bases de Dados, Resolução de Problemas) e os pesos de cada cadeira.<br>3. O Admin cria, edita (código, nome e descrição) ou apaga uma competência do catálogo.<br>4. O Admin ou o regente de uma cadeira associa competências a essa cadeira e indica o peso de cada uma (maior que 0 e no máximo 1), muda o peso ou remove a associação.<br>5. O Sistema guarda as alterações. |
+| **Cenário Alternativo** | **1. O peso está fora do intervalo:**<br>&nbsp;&nbsp;&nbsp;&nbsp;1. O sistema apresenta um aviso.<br>**2. A competência já está associada à cadeira:**<br>&nbsp;&nbsp;&nbsp;&nbsp;1. O sistema apresenta um aviso.<br>**3. O código ou o nome da competência já existem:**<br>&nbsp;&nbsp;&nbsp;&nbsp;1. O sistema apresenta um aviso.<br>**4. A competência ainda é usada (pesos, avaliações iniciais ou projetos):**<br>&nbsp;&nbsp;&nbsp;&nbsp;1. O sistema não a apaga e explica o que a usa. |
+| **Regras de Negócio / Restrições** | • O catálogo é único para toda a aplicação: só o Admin o altera. Os Professores consultam-no só em leitura.<br>• Os pesos pertencem à cadeira: só o Admin e o regente dessa cadeira os alteram.<br>• O código e o nome de uma competência são únicos, cada um por si.<br>• As competências são configuráveis, não fixas no código.<br>• Alterar os pesos atualiza os perfis calculados. |
+| **Conceitos do Domínio** | Competência, Cadeira, Peso da Competência, Regente |
 
 ---
 
@@ -213,6 +222,8 @@ perfil do estudante, cold start e contexto de agrupamento) e incluem propostas d
 | **Regras de Negócio / Restrições** | • O tamanho dos grupos é escolhido pelo Professor para cada projeto, entre 2 e 10 (5 por omissão).<br>• Um projeto pertence ao Professor que o criou: os outros professores não o veem (um Admin vê todos).<br>• A importância de cada competência é maior que 0 e no máximo 1.<br>• Um projeto pode originar vários conjuntos de grupos (UC8); mudar o projeto não altera os conjuntos já gerados. |
 | **Conceitos do Domínio** | Projeto (Contexto de Agrupamento), Competência Relevante, Estudante, Cadeira |
 
+> **Nota (correções do Sprint 3):** um projeto pertence a uma cadeira e a um ano letivo, ambos obrigatórios. O Professor só cria (ou muda) projetos para as cadeiras que leciona, como regente ou docente; o Admin, para qualquer uma. Só podem participar estudantes inscritos nessa cadeira nesse ano letivo: o formulário só mostra esses, e o sistema recusa os outros. O Professor apaga os seus projetos (o Admin, qualquer um), com confirmação. Um projeto cujos grupos já foram gerados não é apagado, para que os grupos guardados continuem consultáveis.
+
 ---
 
 ## Casos de uso propostos pela equipa
@@ -248,3 +259,27 @@ linhas com problemas, o que melhora a qualidade dos dados.
 **Porque acrescenta valor:** com dezenas ou centenas de estudantes, uma lista simples deixa
 de ser útil. O filtro "perfil com pouca evidência" mostra logo quem precisa de uma avaliação
 inicial (UC13), e o filtro por competência ajuda a preparar a formação de grupos.
+
+---
+
+## Casos de uso acrescentados com as correções do Sprint 3
+
+### 17. Gerir Calendário de Avaliações
+
+| Campo | Detalhes |
+| :--- | :--- |
+| **Ator** | Professor |
+| **Descrição** | 1. O caso de uso inicia quando o Professor abre o *Calendário de avaliações*.<br>2. O Sistema apresenta as avaliações das cadeiras que o Professor leciona, numa vista mensal (ou semanal, diária ou agenda), com as próximas avaliações e o histórico ao lado.<br>3. O Professor cria uma avaliação (botão *New assessment*, ou clicando num dia ou num horário livre): escolhe a cadeira, o curso (se a cadeira pertencer a vários), o título, a data e, opcionalmente, a hora de início e de fim e uma descrição.<br>4. O Sistema valida os dados e as sobreposições e guarda a avaliação.<br>5. O Professor pode consultar, editar, arrastar para outro dia ou hora, mudar a duração ou apagar (com confirmação) uma avaliação. |
+| **Cenário Alternativo** | **1. Faltam dados ou os horários não fazem sentido:**<br>&nbsp;&nbsp;&nbsp;&nbsp;1. O sistema mostra o erro junto do campo e mantém o formulário aberto.<br>**2. A avaliação sobrepõe-se a outra do mesmo curso:**<br>&nbsp;&nbsp;&nbsp;&nbsp;1. O sistema recusa e indica a outra avaliação; se o Professor não a puder ver, diz apenas que o horário não está disponível.<br>**3. Uma avaliação arrastada não pode ficar no novo dia ou hora:**<br>&nbsp;&nbsp;&nbsp;&nbsp;1. O sistema volta a pô-la onde estava e explica porquê. |
+| **Regras de Negócio / Restrições** | • O Professor só vê e altera avaliações das cadeiras que leciona (regente ou docente); o Admin vê e altera todas.<br>• Avaliações do mesmo curso não se sobrepõem (início A < fim B e início B < fim A), mesmo de cadeiras ou professores diferentes; uma que começa quando outra acaba é permitida.<br>• Sem horas, a avaliação ocupa o dia inteiro.<br>• Com hora de início, a hora de fim é obrigatória e posterior.<br>• Uma avaliação passa para o histórico quando acaba (fim do dia, se não tiver horas), sem ser apagada; se for reagendada para o futuro volta às próximas.<br>• As datas e horas são do fuso Europe/Lisbon.<br>• A página inicial mostra as próximas cinco avaliações. |
+| **Conceitos do Domínio** | Avaliação (do calendário), Cadeira, Curso, Professor |
+
+### 18. Atribuir Professores às Cadeiras
+
+| Campo | Detalhes |
+| :--- | :--- |
+| **Ator** | Admin |
+| **Descrição** | 1. O caso de uso inicia quando o Admin escolhe *Teachers* numa cadeira, no ecrã *Structure*.<br>2. O Sistema apresenta as contas de Professor.<br>3. O Admin escolhe o regente da cadeira (ou nenhum) e os restantes docentes.<br>4. O Sistema guarda a atribuição e mostra-a na tabela de cadeiras. |
+| **Cenário Alternativo** | **É escolhida uma conta que não é de Professor:**<br>1. O sistema apresenta um aviso. |
+| **Regras de Negócio / Restrições** | • Só o Admin atribui professores às cadeiras.<br>• Cada cadeira tem no máximo um regente; o regente não se repete entre os docentes.<br>• Uma conta que leciona cadeiras não pode ser apagada até ser substituída. |
+| **Conceitos do Domínio** | Cadeira, Professor, Regente, Docente |
