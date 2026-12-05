@@ -28,6 +28,7 @@ import org.springframework.security.web.SecurityFilterChain;
  *   <li>Only the health check and the login are public.</li>
  *   <li>Accounts, degrees, course units and their teachers, and changes to students need an ADMIN.</li>
  *   <li>Adding course units to a student's history (also by CSV import) and removing them need an ADMIN.</li>
+ *   <li>The competency catalogue can only be changed by an ADMIN.</li>
  *   <li>Everything else in the API needs a TEACHER. An ADMIN can do everything a TEACHER can.</li>
  * </ul>
  *
@@ -57,6 +58,9 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.POST, "/api/students/*/academic-records").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.DELETE, "/api/academic-records/*").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.PUT, "/api/course-units/*/staff").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.POST, "/api/competencies").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.PUT, "/api/competencies/*").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.DELETE, "/api/competencies/*").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.POST, "/api/degrees", "/api/course-units", "/api/students")
                                 .hasRole("ADMIN")
                         .requestMatchers(HttpMethod.PUT, "/api/degrees/*", "/api/course-units/*", "/api/students/*")

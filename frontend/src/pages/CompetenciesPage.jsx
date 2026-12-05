@@ -1,8 +1,12 @@
 import { useCallback, useEffect, useState } from 'react'
+import { useAuth } from '../auth/useAuth.js'
+import ConfirmDialog from '../components/ConfirmDialog.jsx'
+import { useConfirm } from '../components/useConfirm.js'
 import { getCourseUnits } from '../services/academicApi.js'
 import {
   changeWeight,
   createCompetency,
+  deleteCompetency,
   getCompetencies,
   getCourseUnitCompetencies,
   linkCourseUnit,
@@ -30,7 +34,11 @@ function toRows(links) {
 
 const EMPTY_COMPETENCY = { code: '', name: '', description: '' }
 
+// Everyone can read the competencies and the course-unit weights. Only admins change the
+// catalogue of competencies; the weights of a course unit are changed by an admin or by the
+// course unit's teacher in charge. The backend checks the same rules.
 export default function CompetenciesPage() {
+  const { account, isAdmin } = useAuth()
   const [competencies, setCompetencies] = useState([])
   const [links, setLinks] = useState([])
   const [courseUnits, setCourseUnits] = useState([])
@@ -39,6 +47,7 @@ export default function CompetenciesPage() {
   const [editing, setEditing] = useState(null)
   const [message, setMessage] = useState(null)
   const [error, setError] = useState(null)
+  const { confirm, request, answer } = useConfirm()
 
   const load = useCallback(
     () =>
@@ -71,13 +80,18 @@ export default function CompetenciesPage() {
     }
   }
 
+  const editableUnitIds = new Set(
+    courseUnits.filter((unit) => isAdmin || unit.coordinator?.id === account.id).map((unit) => unit.id),
+  )
+  const editableUnits = courseUnits.filter((unit) => editableUnitIds.has(unit.id))
+
   const existingLink = links.find(
     (l) => l.courseUnitId === Number(weightForm.courseUnitId) && l.competency.id === Number(weightForm.competencyId),
   )
 
   function chooseLink(courseUnitId, competencyId) {
     const link = links.find((l) => l.courseUnitId === Number(courseUnitId) && l.competency.id === Number(competencyId))
-    setWeightForm({ courseUnitId, competencyId, weight: link ? String(link.weight) : '' })
+    setWeightForm({ courseUnitId: String(courseUnitId), competencyId: String(competencyId), weight: link ? String(link.weight) : '' })
   }
 
   async function handleCreateCompetency(event) {
@@ -112,6 +126,18 @@ export default function CompetenciesPage() {
     }
   }
 
+  async function handleDeleteCompetency(competency) {
+    const confirmed = await confirm({
+      title: `Delete ${competency.name}?`,
+      message:
+        'A competency can only be deleted while no course-unit weights, initial assessments or projects use it. ' +
+        'This cannot be undone.',
+    })
+    if (confirmed) {
+      await run(() => deleteCompetency(competency.id), `Competency ${competency.name} deleted.`)
+    }
+  }
+
   const rows = toRows(links)
 
   return (
@@ -133,7 +159,11 @@ export default function CompetenciesPage() {
 
       <section>
         <h2>Course-unit weights</h2>
-        <p className="muted small">Click a cell to change its weight.</p>
+        <p className="muted small">
+          {isAdmin
+            ? 'Click a cell to change its weight.'
+            : 'The teacher in charge of a course unit can change its weights: click one of your cells.'}
+        </p>
         <div className="table-wrap">
           <table>
             <thead>
@@ -156,13 +186,18 @@ export default function CompetenciesPage() {
                   <td className="number">{row.ects}</td>
                   {competencies.map((competency) => (
                     <td key={competency.id} className="number">
-                      <button
-                        type="button"
-                        className="btn-secondary btn-small"
-                        onClick={() => chooseLink(row.id, competency.id)}
-                      >
-                        {row.links[competency.id]?.weight ?? '–'}
-                      </button>
+                      {editableUnitIds.has(row.id) ? (
+                        <button
+                          type="button"
+                          className="btn-secondary btn-small"
+                          onClick={() => chooseLink(row.id, competency.id)}
+                          aria-label={`Weight of ${competency.name} in ${row.code}`}
+                        >
+                          {row.links[competency.id]?.weight ?? '–'}
+                        </button>
+                      ) : (
+                        (row.links[competency.id]?.weight ?? <span className="muted">–</span>)
+                      )}
                     </td>
                   ))}
                 </tr>
@@ -171,65 +206,72 @@ export default function CompetenciesPage() {
           </table>
         </div>
 
-        <h3>Change a weight</h3>
-        <form onSubmit={handleSaveWeight}>
-          <div className="form-grid">
-            <label>
-              Course unit
-              <select
-                value={weightForm.courseUnitId}
-                onChange={(e) => chooseLink(e.target.value, weightForm.competencyId)}
-                required
-              >
-                <option value="">Choose</option>
-                {courseUnits.map((unit) => (
-                  <option key={unit.id} value={unit.id}>
-                    {unit.code} – {unit.name}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <label>
-              Competency
-              <select
-                value={weightForm.competencyId}
-                onChange={(e) => chooseLink(weightForm.courseUnitId, e.target.value)}
-                required
-              >
-                <option value="">Choose</option>
-                {competencies.map((competency) => (
-                  <option key={competency.id} value={competency.id}>
-                    {competency.name}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <label>
-              Weight (greater than 0, at most 1)
-              <input
-                type="number"
-                min="0.05"
-                max="1"
-                step="0.05"
-                value={weightForm.weight}
-                onChange={(e) => setWeightForm({ ...weightForm, weight: e.target.value })}
-                required
-              />
-            </label>
-          </div>
-          <div className="actions">
-            <button type="submit">{existingLink ? 'Change weight' : 'Link with this weight'}</button>
-            {existingLink && (
-              <button type="button" className="btn-danger" onClick={handleUnlink}>
-                Remove link
-              </button>
-            )}
-          </div>
-        </form>
+        {editableUnits.length === 0 ? (
+          <p className="muted small">You are not in charge of any course unit, so you cannot change weights.</p>
+        ) : (
+          <>
+            <h3>Change a weight</h3>
+            <form onSubmit={handleSaveWeight}>
+              <div className="form-grid">
+                <label>
+                  Course unit
+                  <select
+                    value={weightForm.courseUnitId}
+                    onChange={(e) => chooseLink(e.target.value, weightForm.competencyId)}
+                    required
+                  >
+                    <option value="">Choose</option>
+                    {editableUnits.map((unit) => (
+                      <option key={unit.id} value={unit.id}>
+                        {unit.code} – {unit.name}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                <label>
+                  Competency
+                  <select
+                    value={weightForm.competencyId}
+                    onChange={(e) => chooseLink(weightForm.courseUnitId, e.target.value)}
+                    required
+                  >
+                    <option value="">Choose</option>
+                    {competencies.map((competency) => (
+                      <option key={competency.id} value={competency.id}>
+                        {competency.name}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                <label>
+                  Weight (greater than 0, at most 1)
+                  <input
+                    type="number"
+                    min="0.05"
+                    max="1"
+                    step="0.05"
+                    value={weightForm.weight}
+                    onChange={(e) => setWeightForm({ ...weightForm, weight: e.target.value })}
+                    required
+                  />
+                </label>
+              </div>
+              <div className="actions">
+                <button type="submit">{existingLink ? 'Change weight' : 'Link with this weight'}</button>
+                {existingLink && (
+                  <button type="button" className="btn-danger" onClick={handleUnlink}>
+                    Remove link
+                  </button>
+                )}
+              </div>
+            </form>
+          </>
+        )}
       </section>
 
       <section>
         <h2>Competencies</h2>
+        {!isAdmin && <p className="muted small">The catalogue of competencies is managed by administrators.</p>}
         <div className="table-wrap">
           <table>
             <tbody>
@@ -238,6 +280,12 @@ export default function CompetenciesPage() {
                   <tr key={competency.id}>
                     <td colSpan={3}>
                       <form onSubmit={handleSaveCompetency} className="form-grid">
+                        <input
+                          aria-label="Code"
+                          value={editing.code}
+                          onChange={(e) => setEditing({ ...editing, code: e.target.value })}
+                          required
+                        />
                         <input
                           aria-label="Name"
                           value={editing.name}
@@ -267,9 +315,20 @@ export default function CompetenciesPage() {
                     </td>
                     <td className="muted">{competency.description}</td>
                     <td>
-                      <button type="button" className="btn-secondary btn-small" onClick={() => setEditing(competency)}>
-                        Edit
-                      </button>
+                      {isAdmin && (
+                        <div className="actions">
+                          <button type="button" className="btn-secondary btn-small" onClick={() => setEditing(competency)}>
+                            Edit
+                          </button>
+                          <button
+                            type="button"
+                            className="btn-danger btn-small"
+                            onClick={() => handleDeleteCompetency(competency)}
+                          >
+                            Delete
+                          </button>
+                        </div>
+                      )}
                     </td>
                   </tr>
                 ),
@@ -278,36 +337,41 @@ export default function CompetenciesPage() {
           </table>
         </div>
 
-        <h3>New competency</h3>
-        <form onSubmit={handleCreateCompetency}>
-          <div className="form-grid">
-            <label>
-              Code (e.g. TEST)
-              <input
-                value={newCompetency.code}
-                onChange={(e) => setNewCompetency({ ...newCompetency, code: e.target.value })}
-                required
-              />
-            </label>
-            <label>
-              Name
-              <input
-                value={newCompetency.name}
-                onChange={(e) => setNewCompetency({ ...newCompetency, name: e.target.value })}
-                required
-              />
-            </label>
-            <label>
-              Description
-              <input
-                value={newCompetency.description}
-                onChange={(e) => setNewCompetency({ ...newCompetency, description: e.target.value })}
-              />
-            </label>
-          </div>
-          <button type="submit">Create competency</button>
-        </form>
+        {isAdmin && (
+          <>
+            <h3>New competency</h3>
+            <form onSubmit={handleCreateCompetency}>
+              <div className="form-grid">
+                <label>
+                  Code (e.g. TEST)
+                  <input
+                    value={newCompetency.code}
+                    onChange={(e) => setNewCompetency({ ...newCompetency, code: e.target.value })}
+                    required
+                  />
+                </label>
+                <label>
+                  Name
+                  <input
+                    value={newCompetency.name}
+                    onChange={(e) => setNewCompetency({ ...newCompetency, name: e.target.value })}
+                    required
+                  />
+                </label>
+                <label>
+                  Description
+                  <input
+                    value={newCompetency.description}
+                    onChange={(e) => setNewCompetency({ ...newCompetency, description: e.target.value })}
+                  />
+                </label>
+              </div>
+              <button type="submit">Create competency</button>
+            </form>
+          </>
+        )}
       </section>
+      <ConfirmDialog request={request} onAnswer={answer} />
     </>
   )
 }

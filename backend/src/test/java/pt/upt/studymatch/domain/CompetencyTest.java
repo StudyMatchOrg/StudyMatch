@@ -26,13 +26,23 @@ class CompetencyTest {
     }
 
     @Test
-    void nameAndDescriptionCanChangeButNotTheCode() {
+    void codeNameAndDescriptionCanChange() {
         Competency competency = new Competency("QA_2", "Quality", "Old text");
 
-        competency.change(" Software Quality ", " ");
+        competency.change("QA_3", " Software   Quality ", " ");
 
-        assertThat(competency.getCode()).isEqualTo("QA_2");
+        assertThat(competency.getCode()).isEqualTo("QA_3");
         assertThat(competency.getName()).isEqualTo("Software Quality");
         assertThat(competency.getDescription()).isNull();
+    }
+
+    @Test
+    void aChangedCodeFollowsTheSameRules() {
+        Competency competency = new Competency("QA_2", "Quality", null);
+
+        assertThatThrownBy(() -> competency.change("qa 3", "Quality", null))
+                .isInstanceOf(BusinessRuleException.class)
+                .hasMessageContaining("Competency code must have 2 to 20 characters");
+        assertThat(competency.getCode()).isEqualTo("QA_2");
     }
 }

@@ -41,17 +41,27 @@ public class CompetencyController {
         return competencyService.findWeights(courseUnitId);
     }
 
+    // Admin only (see SecurityConfig)
     @PostMapping("/competencies")
     @ResponseStatus(HttpStatus.CREATED)
     public CompetencyResponse create(@Valid @RequestBody CompetencyRequest request) {
         return competencyService.create(request);
     }
 
+    // Admin only (see SecurityConfig)
     @PutMapping("/competencies/{id}")
     public CompetencyResponse change(@PathVariable Long id, @Valid @RequestBody CompetencyChange change) {
         return competencyService.change(id, change);
     }
 
+    // Admin only (see SecurityConfig). Refused (409) while weights, assessments or projects use it.
+    @DeleteMapping("/competencies/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void delete(@PathVariable Long id) {
+        competencyService.delete(id);
+    }
+
+    // Weights: an admin or the teacher in charge of the course unit (checked by CompetencyService)
     @PostMapping("/course-unit-competencies")
     @ResponseStatus(HttpStatus.CREATED)
     public CourseUnitCompetencyResponse link(@Valid @RequestBody CourseUnitCompetencyRequest request) {

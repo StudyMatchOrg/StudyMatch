@@ -25,19 +25,26 @@ import pt.upt.studymatch.domain.CourseUnit;
 import pt.upt.studymatch.domain.CourseUnitCompetency;
 import pt.upt.studymatch.domain.Degree;
 import pt.upt.studymatch.domain.RecordStatus;
+import pt.upt.studymatch.domain.Role;
 import pt.upt.studymatch.domain.Student;
+import pt.upt.studymatch.domain.UserAccount;
 import pt.upt.studymatch.repository.AcademicRecordRepository;
 import pt.upt.studymatch.repository.CompetencyRepository;
 import pt.upt.studymatch.repository.CourseUnitCompetencyRepository;
 import pt.upt.studymatch.repository.CourseUnitRepository;
 import pt.upt.studymatch.repository.DegreeRepository;
 import pt.upt.studymatch.repository.StudentRepository;
+import pt.upt.studymatch.repository.UserAccountRepository;
 
-/** Teachers configure competencies and course-unit weights (UC11). */
+/**
+ * Configuring competencies and course-unit weights (UC11). Since the Sprint 3 corrections the
+ * catalogue is changed by admins, and the weights of a course unit by its teacher in charge (here
+ * Marta, in charge of IP and MD) or an admin.
+ */
 @SpringBootTest
 @AutoConfigureMockMvc
 @Transactional
-@WithMockUser(roles = "TEACHER")
+@WithMockUser(username = "marta", roles = "TEACHER")
 class CompetencyEditingApiIntegrationTest {
 
     @Autowired
@@ -61,6 +68,9 @@ class CompetencyEditingApiIntegrationTest {
     @Autowired
     private AcademicRecordRepository recordRepository;
 
+    @Autowired
+    private UserAccountRepository accountRepository;
+
     private CourseUnit ip;
     private CourseUnit md;
     private Competency programming;
@@ -69,9 +79,15 @@ class CompetencyEditingApiIntegrationTest {
 
     @BeforeEach
     void createData() {
+        UserAccount marta = accountRepository.save(new UserAccount("marta", "Prof. Marta", "not-used", Role.TEACHER));
+        accountRepository.save(new UserAccount("admin", "Administrator", "not-used", Role.ADMIN));
         Degree lei = degreeRepository.save(new Degree("LEI", "Engenharia Informática"));
-        ip = courseUnitRepository.save(new CourseUnit("IP", "Introdução à Programação", 6, 1, 1, Set.of(lei)));
-        md = courseUnitRepository.save(new CourseUnit("MD", "Matemática Discreta", 6, 1, 1, Set.of(lei)));
+        ip = new CourseUnit("IP", "Introdução à Programação", 6, 1, 1, Set.of(lei));
+        ip.assignStaff(marta, Set.of());
+        ip = courseUnitRepository.save(ip);
+        md = new CourseUnit("MD", "Matemática Discreta", 6, 1, 1, Set.of(lei));
+        md.assignStaff(marta, Set.of());
+        md = courseUnitRepository.save(md);
         programming = competencyRepository.save(new Competency("PROG", "Programming", null));
         ipProgramming = linkRepository.save(new CourseUnitCompetency(ip, programming, 1.0));
         ana = studentRepository.save(new Student("52031", "Ana Sousa", "52031@alunos.upt.pt", lei, 2025));
@@ -80,6 +96,7 @@ class CompetencyEditingApiIntegrationTest {
     }
 
     @Test
+    @WithMockUser(username = "admin", roles = "ADMIN")
     void createAndRenameACompetency() throws Exception {
         String created = mockMvc.perform(post("/api/competencies").contentType(MediaType.APPLICATION_JSON)
                         .content("{\"code\": \"test\", \"name\": \"Testing\", \"description\": \"Unit tests\"}"))
@@ -89,13 +106,14 @@ class CompetencyEditingApiIntegrationTest {
         Number id = JsonPath.read(created, "$.id");
 
         mockMvc.perform(put("/api/competencies/" + id).contentType(MediaType.APPLICATION_JSON)
-                        .content("{\"name\": \"Software Testing\"}"))
+                        .content("{\"code\": \"TEST\", \"name\": \"Software Testing\"}"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.name").value("Software Testing"))
                 .andExpect(jsonPath("$.description").doesNotExist());
     }
 
     @Test
+    @WithMockUser(username = "admin", roles = "ADMIN")
     void competencyCodesAreUniqueAndWellFormed() throws Exception {
         mockMvc.perform(post("/api/competencies").contentType(MediaType.APPLICATION_JSON)
                         .content("{\"code\": \"PROG\", \"name\": \"Programming again\"}"))
