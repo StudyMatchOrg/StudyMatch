@@ -39,12 +39,20 @@ the collection can still be run several times on the same database.
 
 ## Results
 
-*(Fill in after running the collection.)*
-
 | Date | Requests | Assertions passed | Assertions failed | Run time |
 |---|---|---|---|---|
-| | 46 | | | |
+| 05/12/2026, 1st run (fresh demo database) | 46 | 106 | 0 | 1.2 s |
+| 05/12/2026, 2nd run (same database) | 46 | 106 | 0 | 1.2 s |
 
-**Interpretation:** *(e.g. all assertions pass: the layers work together on MySQL, data is
-persisted, invalid input is refused with the right status, and the security rules hold.
-If anything fails, describe it and link the issue opened for it.)*
+The runs used `main` with the demo data on MySQL 8.4. The run time doesn't include Postman's own
+pauses between requests; in Postman's Collection Runner the same run takes a few seconds more.
+
+**Interpretation:** every assertion passes, so the layers work together on a real MySQL database:
+- data is saved and read back;
+- invalid input is refused with the right status (400, 404, 409);
+- the permission rules hold: 401 without a login, 403 for the wrong role or a course unit the
+  teacher isn't in charge of, and 404 for another teacher's project;
+- the calculated fields come out right (record status, semester, profile values, group sizes).
+
+The second run passing on the same database shows the collection cleans up after itself (folders
+6 and 7), so it can be used as a quick regression check before every merge.
