@@ -3,6 +3,8 @@
 These numbers are from `main` on 5 December 2026, at commit `a805184`, which includes the
 corrections, the calendar and the SonarQube fixes of #88. We took JaCoCo from a local
 `./mvnw clean verify` and SonarQube Cloud from the analysis GitHub Actions ran on the same commit.
+The screenshots below are from `c972fe4`, which only added this document, so the numbers are the
+same.
 
 ## Where they come from
 
@@ -12,6 +14,17 @@ corrections, the calendar and the SonarQube fixes of #88. We took JaCoCo from a 
   every push to `main` and on every pull request. The workflow builds the backend and runs the
   tests, then sends the code and the JaCoCo report to SonarQube Cloud. The results are at
   <https://sonarcloud.io/project/overview?id=StudyMatchOrg_StudyMatch>.
+
+**Why SonarQube Cloud and not SonarQube Community Build.** The brief names Community Build, the
+edition you install on your own server. We used SonarQube Cloud, the hosted edition of the same
+product:
+- It uses the same code analyzers, so the metrics the brief asks for are calculated the same way:
+  complexity, duplicated lines, maintainability issues and the imported JaCoCo coverage.
+- We kept the built-in defaults: the "Sonar way core" quality profile and the "Sonar way" quality
+  gate.
+- The main reason is that it runs by itself on every pull request, with nothing to install or
+  keep running. Every change was analysed before it was merged, and the reviewer saw the result in
+  the PR. A Community Build server would have had to run on one person's laptop.
 
 Coverage only counts the backend. The frontend has no unit tests (we test it through the API with
 Postman and by hand in the browser), and the demo data loaders only exist for the demo. SonarQube
@@ -29,6 +42,15 @@ still analyses the frontend for bugs, code smells and duplication.
 | `dto` | 100% | 80.0% |
 
 SonarQube Cloud shows the same numbers (97.8% lines, 87.4% branches, 95.0% combined).
+
+![JaCoCo report: coverage per package](screenshots/jacoco-report.png)
+
+*The JaCoCo report (`backend/target/site/jacoco/index.html`).*
+- The first "Cov." column is **instruction** coverage (96%), and the second is **branch** coverage
+  (87%).
+- Line coverage comes from the "Lines" columns: 45 of 2,026 lines missed, so 97.8%.
+- The same numbers, class by class, are in [`quality/jacoco/jacoco.csv`](../../quality/jacoco/jacoco.csv),
+  the report's CSV export.
 
 **What isn't covered:** only 45 lines in the whole backend aren't covered, and none of them hold
 business logic.
@@ -116,6 +138,10 @@ refactor here.
 | Technical debt | 70 minutes | **0** |
 | Maintainability / reliability / security rating | A / C / A | **A / A / A** |
 | Quality gate | Failed (reliability on new code) | **Passed** |
+
+![SonarQube Cloud overview of main: quality gate passed, 0 issues, A ratings, 95.0% coverage, 0.0% duplication](screenshots/sonarcloud-overview.png)
+
+*SonarQube Cloud, overall code of `main`.*
 
 The findings we had, and what #88 did about them:
 
