@@ -1,0 +1,526 @@
+timeStamp,elapsed,label,responseCode,responseMessage,threadName,dataType,success,failureMessage,bytes,sentBytes,grpThreads,allThreads,URL,Latency,IdleTime,Connect
+1796488469760,87,Log in,200,,Teachers generating groups 1-1,text,true,,764,235,1,1,http://localhost:8080/api/auth/login,84,0,18
+1796488469869,26,Generate groups,201,,Teachers generating groups 1-1,text,true,,7313,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,26,0,0
+1796488469899,8,Read the generated groups,200,,Teachers generating groups 1-1,text,true,,7312,483,1,1,http://localhost:8080/api/group-sets/51,8,0,0
+1796488469908,23,Generate groups,201,,Teachers generating groups 1-1,text,true,,7313,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,23,0,0
+1796488469932,7,Read the generated groups,200,,Teachers generating groups 1-1,text,true,,7312,483,1,1,http://localhost:8080/api/group-sets/52,7,0,0
+1796488469940,28,Generate groups,201,,Teachers generating groups 1-1,text,true,,7313,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,28,0,0
+1796488469970,7,Read the generated groups,200,,Teachers generating groups 1-1,text,true,,7311,483,1,1,http://localhost:8080/api/group-sets/53,7,0,0
+1796488469978,28,Generate groups,201,,Teachers generating groups 1-1,text,true,,7313,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,28,0,0
+1796488470009,7,Read the generated groups,200,,Teachers generating groups 1-1,text,true,,7312,483,1,1,http://localhost:8080/api/group-sets/54,7,0,0
+1796488470017,26,Generate groups,201,,Teachers generating groups 1-1,text,true,,7312,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,26,0,0
+1796488470045,16,Read the generated groups,200,,Teachers generating groups 1-1,text,true,,7311,483,1,1,http://localhost:8080/api/group-sets/55,16,0,0
+1796488470062,39,Generate groups,201,,Teachers generating groups 1-1,text,true,,7313,545,2,2,http://localhost:8080/api/grouping-contexts/1/group-sets,39,0,0
+1796488470102,10,Read the generated groups,200,,Teachers generating groups 1-1,text,true,,7312,483,2,2,http://localhost:8080/api/group-sets/56,10,0,0
+1796488470112,27,Generate groups,201,,Teachers generating groups 1-1,text,true,,7313,545,2,2,http://localhost:8080/api/grouping-contexts/1/group-sets,27,0,0
+1796488470140,9,Read the generated groups,200,,Teachers generating groups 1-1,text,true,,7310,483,2,2,http://localhost:8080/api/group-sets/57,9,0,0
+1796488470102,67,Log in,200,,Teachers generating groups 1-2,text,true,,764,235,2,2,http://localhost:8080/api/auth/login,67,0,0
+1796488470150,26,Generate groups,201,,Teachers generating groups 1-1,text,true,,7313,545,2,2,http://localhost:8080/api/grouping-contexts/1/group-sets,26,0,0
+1796488470177,8,Read the generated groups,200,,Teachers generating groups 1-1,text,true,,7312,483,2,2,http://localhost:8080/api/group-sets/58,8,0,0
+1796488470170,29,Generate groups,201,,Teachers generating groups 1-2,text,true,,7313,545,2,2,http://localhost:8080/api/grouping-contexts/1/group-sets,29,0,0
+1796488470200,10,Read the generated groups,200,,Teachers generating groups 1-2,text,true,,7311,483,2,2,http://localhost:8080/api/group-sets/59,10,0,0
+1796488470186,32,Generate groups,201,,Teachers generating groups 1-1,text,true,,7313,545,2,2,http://localhost:8080/api/grouping-contexts/1/group-sets,32,0,0
+1796488470219,12,Read the generated groups,200,,Teachers generating groups 1-1,text,true,,7312,483,2,2,http://localhost:8080/api/group-sets/60,12,0,0
+1796488470211,34,Generate groups,201,,Teachers generating groups 1-2,text,true,,7313,545,2,2,http://localhost:8080/api/grouping-contexts/1/group-sets,34,0,0
+1796488470246,9,Read the generated groups,200,,Teachers generating groups 1-2,text,true,,7311,483,2,2,http://localhost:8080/api/group-sets/61,9,0,0
+1796488470232,31,Generate groups,201,,Teachers generating groups 1-1,text,true,,7313,545,2,2,http://localhost:8080/api/grouping-contexts/1/group-sets,31,0,0
+1796488470263,11,Read the generated groups,200,,Teachers generating groups 1-1,text,true,,7312,483,2,2,http://localhost:8080/api/group-sets/62,11,0,0
+1796488470255,30,Generate groups,201,,Teachers generating groups 1-2,text,true,,7313,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,30,0,0
+1796488470286,8,Read the generated groups,200,,Teachers generating groups 1-2,text,true,,7312,483,1,1,http://localhost:8080/api/group-sets/63,8,0,0
+1796488470294,35,Generate groups,201,,Teachers generating groups 1-2,text,true,,7313,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,35,0,0
+1796488470330,15,Read the generated groups,200,,Teachers generating groups 1-2,text,true,,7312,483,1,1,http://localhost:8080/api/group-sets/64,15,0,0
+1796488470346,27,Generate groups,201,,Teachers generating groups 1-2,text,true,,7313,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,27,0,0
+1796488470374,8,Read the generated groups,200,,Teachers generating groups 1-2,text,true,,7312,483,1,1,http://localhost:8080/api/group-sets/65,8,0,0
+1796488470382,30,Generate groups,201,,Teachers generating groups 1-2,text,true,,7313,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,30,0,0
+1796488470413,9,Read the generated groups,200,,Teachers generating groups 1-2,text,true,,7312,483,1,1,http://localhost:8080/api/group-sets/66,9,0,0
+1796488470422,27,Generate groups,201,,Teachers generating groups 1-2,text,true,,7312,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,27,0,0
+1796488470450,8,Read the generated groups,200,,Teachers generating groups 1-2,text,true,,7312,483,1,1,http://localhost:8080/api/group-sets/67,8,0,0
+1796488470458,29,Generate groups,201,,Teachers generating groups 1-2,text,true,,7313,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,29,0,0
+1796488470488,16,Read the generated groups,200,,Teachers generating groups 1-2,text,true,,7312,483,2,2,http://localhost:8080/api/group-sets/68,16,0,0
+1796488470506,30,Generate groups,201,,Teachers generating groups 1-2,text,true,,7313,545,2,2,http://localhost:8080/api/grouping-contexts/1/group-sets,30,0,0
+1796488470537,9,Read the generated groups,200,,Teachers generating groups 1-2,text,true,,7312,483,2,2,http://localhost:8080/api/group-sets/69,9,0,0
+1796488470491,79,Log in,200,,Teachers generating groups 1-3,text,true,,764,235,2,2,http://localhost:8080/api/auth/login,79,0,3
+1796488470547,27,Generate groups,201,,Teachers generating groups 1-2,text,true,,7312,545,2,2,http://localhost:8080/api/grouping-contexts/1/group-sets,27,0,0
+1796488470575,8,Read the generated groups,200,,Teachers generating groups 1-2,text,true,,7312,483,2,2,http://localhost:8080/api/group-sets/70,8,0,0
+1796488470570,34,Generate groups,201,,Teachers generating groups 1-3,text,true,,7313,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,34,0,0
+1796488470604,8,Read the generated groups,200,,Teachers generating groups 1-3,text,true,,7312,483,1,1,http://localhost:8080/api/group-sets/71,8,0,0
+1796488470612,24,Generate groups,201,,Teachers generating groups 1-3,text,true,,7313,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,24,0,0
+1796488470637,8,Read the generated groups,200,,Teachers generating groups 1-3,text,true,,7312,483,1,1,http://localhost:8080/api/group-sets/72,8,0,0
+1796488470645,26,Generate groups,201,,Teachers generating groups 1-3,text,true,,7312,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,26,0,0
+1796488470672,8,Read the generated groups,200,,Teachers generating groups 1-3,text,true,,7311,483,1,1,http://localhost:8080/api/group-sets/73,8,0,0
+1796488470683,27,Generate groups,201,,Teachers generating groups 1-3,text,true,,7313,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,27,0,0
+1796488470711,8,Read the generated groups,200,,Teachers generating groups 1-3,text,true,,7312,483,1,1,http://localhost:8080/api/group-sets/74,8,0,0
+1796488470719,26,Generate groups,201,,Teachers generating groups 1-3,text,true,,7313,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,26,0,0
+1796488470745,8,Read the generated groups,200,,Teachers generating groups 1-3,text,true,,7312,483,1,1,http://localhost:8080/api/group-sets/75,8,0,0
+1796488470753,24,Generate groups,201,,Teachers generating groups 1-3,text,true,,7313,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,24,0,0
+1796488470778,7,Read the generated groups,200,,Teachers generating groups 1-3,text,true,,7312,483,1,1,http://localhost:8080/api/group-sets/76,7,0,0
+1796488470785,22,Generate groups,201,,Teachers generating groups 1-3,text,true,,7313,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,22,0,0
+1796488470808,7,Read the generated groups,200,,Teachers generating groups 1-3,text,true,,7312,483,1,1,http://localhost:8080/api/group-sets/77,7,0,0
+1796488470815,28,Generate groups,201,,Teachers generating groups 1-3,text,true,,7313,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,28,0,0
+1796488470844,7,Read the generated groups,200,,Teachers generating groups 1-3,text,true,,7312,483,1,1,http://localhost:8080/api/group-sets/78,7,0,0
+1796488470852,29,Generate groups,201,,Teachers generating groups 1-3,text,true,,7312,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,29,0,0
+1796488470882,7,Read the generated groups,200,,Teachers generating groups 1-3,text,true,,7312,483,1,1,http://localhost:8080/api/group-sets/79,7,0,0
+1796488470890,29,Generate groups,201,,Teachers generating groups 1-3,text,true,,7313,545,2,2,http://localhost:8080/api/grouping-contexts/1/group-sets,29,0,0
+1796488470919,9,Read the generated groups,200,,Teachers generating groups 1-3,text,true,,7312,483,2,2,http://localhost:8080/api/group-sets/80,9,0,0
+1796488470897,68,Log in,200,,Teachers generating groups 1-4,text,true,,764,235,1,1,http://localhost:8080/api/auth/login,68,0,1
+1796488470966,27,Generate groups,201,,Teachers generating groups 1-4,text,true,,7311,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,27,0,0
+1796488470994,8,Read the generated groups,200,,Teachers generating groups 1-4,text,true,,7310,483,1,1,http://localhost:8080/api/group-sets/81,8,0,0
+1796488471002,28,Generate groups,201,,Teachers generating groups 1-4,text,true,,7312,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,28,0,0
+1796488471030,9,Read the generated groups,200,,Teachers generating groups 1-4,text,true,,7311,483,1,1,http://localhost:8080/api/group-sets/82,9,0,0
+1796488471041,31,Generate groups,201,,Teachers generating groups 1-4,text,true,,7313,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,31,0,0
+1796488471073,8,Read the generated groups,200,,Teachers generating groups 1-4,text,true,,7312,483,1,1,http://localhost:8080/api/group-sets/83,7,0,0
+1796488471081,24,Generate groups,201,,Teachers generating groups 1-4,text,true,,7311,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,24,0,0
+1796488471106,8,Read the generated groups,200,,Teachers generating groups 1-4,text,true,,7310,483,1,1,http://localhost:8080/api/group-sets/84,8,0,0
+1796488471114,25,Generate groups,201,,Teachers generating groups 1-4,text,true,,7313,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,25,0,0
+1796488471140,7,Read the generated groups,200,,Teachers generating groups 1-4,text,true,,7312,483,1,1,http://localhost:8080/api/group-sets/85,7,0,0
+1796488471147,24,Generate groups,201,,Teachers generating groups 1-4,text,true,,7313,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,24,0,0
+1796488471171,7,Read the generated groups,200,,Teachers generating groups 1-4,text,true,,7312,483,1,1,http://localhost:8080/api/group-sets/86,7,0,0
+1796488471179,33,Generate groups,201,,Teachers generating groups 1-4,text,true,,7313,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,33,0,0
+1796488471213,20,Read the generated groups,200,,Teachers generating groups 1-4,text,true,,7312,483,1,1,http://localhost:8080/api/group-sets/87,20,0,0
+1796488471234,25,Generate groups,201,,Teachers generating groups 1-4,text,true,,7313,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,25,0,0
+1796488471259,7,Read the generated groups,200,,Teachers generating groups 1-4,text,true,,7312,483,1,1,http://localhost:8080/api/group-sets/88,7,0,0
+1796488471266,22,Generate groups,201,,Teachers generating groups 1-4,text,true,,7313,545,2,2,http://localhost:8080/api/grouping-contexts/1/group-sets,22,0,0
+1796488471289,7,Read the generated groups,200,,Teachers generating groups 1-4,text,true,,7312,483,2,2,http://localhost:8080/api/group-sets/89,7,0,0
+1796488471296,25,Generate groups,201,,Teachers generating groups 1-4,text,true,,7313,545,2,2,http://localhost:8080/api/grouping-contexts/1/group-sets,25,0,0
+1796488471322,8,Read the generated groups,200,,Teachers generating groups 1-4,text,true,,7312,483,2,2,http://localhost:8080/api/group-sets/90,8,0,0
+1796488471286,65,Log in,200,,Teachers generating groups 1-5,text,true,,764,235,1,1,http://localhost:8080/api/auth/login,65,0,1
+1796488471352,26,Generate groups,201,,Teachers generating groups 1-5,text,true,,7313,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,26,0,0
+1796488471379,8,Read the generated groups,200,,Teachers generating groups 1-5,text,true,,7312,483,1,1,http://localhost:8080/api/group-sets/91,8,0,0
+1796488471388,25,Generate groups,201,,Teachers generating groups 1-5,text,true,,7313,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,25,0,0
+1796488471414,8,Read the generated groups,200,,Teachers generating groups 1-5,text,true,,7312,483,1,1,http://localhost:8080/api/group-sets/92,8,0,0
+1796488471423,26,Generate groups,201,,Teachers generating groups 1-5,text,true,,7313,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,26,0,0
+1796488471450,8,Read the generated groups,200,,Teachers generating groups 1-5,text,true,,7312,483,1,1,http://localhost:8080/api/group-sets/93,8,0,0
+1796488471458,23,Generate groups,201,,Teachers generating groups 1-5,text,true,,7312,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,23,0,0
+1796488471482,7,Read the generated groups,200,,Teachers generating groups 1-5,text,true,,7312,483,1,1,http://localhost:8080/api/group-sets/94,7,0,0
+1796488471490,26,Generate groups,201,,Teachers generating groups 1-5,text,true,,7313,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,26,0,0
+1796488471517,7,Read the generated groups,200,,Teachers generating groups 1-5,text,true,,7312,483,1,1,http://localhost:8080/api/group-sets/95,7,0,0
+1796488471525,26,Generate groups,201,,Teachers generating groups 1-5,text,true,,7313,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,26,0,0
+1796488471552,7,Read the generated groups,200,,Teachers generating groups 1-5,text,true,,7312,483,1,1,http://localhost:8080/api/group-sets/96,7,0,0
+1796488471559,27,Generate groups,201,,Teachers generating groups 1-5,text,true,,7313,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,27,0,0
+1796488471587,6,Read the generated groups,200,,Teachers generating groups 1-5,text,true,,7312,483,1,1,http://localhost:8080/api/group-sets/97,6,0,0
+1796488471593,22,Generate groups,201,,Teachers generating groups 1-5,text,true,,7312,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,22,0,0
+1796488471616,6,Read the generated groups,200,,Teachers generating groups 1-5,text,true,,7311,483,1,1,http://localhost:8080/api/group-sets/98,6,0,0
+1796488471623,23,Generate groups,201,,Teachers generating groups 1-5,text,true,,7313,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,23,0,0
+1796488471646,7,Read the generated groups,200,,Teachers generating groups 1-5,text,true,,7312,483,1,1,http://localhost:8080/api/group-sets/99,7,0,0
+1796488471653,24,Generate groups,201,,Teachers generating groups 1-5,text,true,,7315,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,24,0,0
+1796488471678,7,Read the generated groups,200,,Teachers generating groups 1-5,text,true,,7314,484,1,1,http://localhost:8080/api/group-sets/100,7,0,0
+1796488471693,62,Log in,200,,Teachers generating groups 1-6,text,true,,764,235,1,1,http://localhost:8080/api/auth/login,62,0,1
+1796488471756,26,Generate groups,201,,Teachers generating groups 1-6,text,true,,7315,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,26,0,0
+1796488471783,8,Read the generated groups,200,,Teachers generating groups 1-6,text,true,,7314,484,1,1,http://localhost:8080/api/group-sets/101,8,0,0
+1796488471791,26,Generate groups,201,,Teachers generating groups 1-6,text,true,,7314,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,26,0,0
+1796488471817,8,Read the generated groups,200,,Teachers generating groups 1-6,text,true,,7313,484,1,1,http://localhost:8080/api/group-sets/102,8,0,0
+1796488471825,26,Generate groups,201,,Teachers generating groups 1-6,text,true,,7315,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,26,0,0
+1796488471852,6,Read the generated groups,200,,Teachers generating groups 1-6,text,true,,7314,484,1,1,http://localhost:8080/api/group-sets/103,6,0,0
+1796488471859,24,Generate groups,201,,Teachers generating groups 1-6,text,true,,7315,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,24,0,0
+1796488471883,7,Read the generated groups,200,,Teachers generating groups 1-6,text,true,,7314,484,1,1,http://localhost:8080/api/group-sets/104,7,0,0
+1796488471890,24,Generate groups,201,,Teachers generating groups 1-6,text,true,,7315,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,24,0,0
+1796488471915,6,Read the generated groups,200,,Teachers generating groups 1-6,text,true,,7314,484,1,1,http://localhost:8080/api/group-sets/105,6,0,0
+1796488471922,24,Generate groups,201,,Teachers generating groups 1-6,text,true,,7315,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,24,0,0
+1796488471946,8,Read the generated groups,200,,Teachers generating groups 1-6,text,true,,7314,484,1,1,http://localhost:8080/api/group-sets/106,8,0,0
+1796488471954,22,Generate groups,201,,Teachers generating groups 1-6,text,true,,7315,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,22,0,0
+1796488471977,8,Read the generated groups,200,,Teachers generating groups 1-6,text,true,,7314,484,1,1,http://localhost:8080/api/group-sets/107,8,0,0
+1796488471985,25,Generate groups,201,,Teachers generating groups 1-6,text,true,,7314,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,25,0,0
+1796488472011,7,Read the generated groups,200,,Teachers generating groups 1-6,text,true,,7313,484,1,1,http://localhost:8080/api/group-sets/108,7,0,0
+1796488472018,25,Generate groups,201,,Teachers generating groups 1-6,text,true,,7315,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,25,0,0
+1796488472044,7,Read the generated groups,200,,Teachers generating groups 1-6,text,true,,7314,484,1,1,http://localhost:8080/api/group-sets/109,7,0,0
+1796488472051,25,Generate groups,201,,Teachers generating groups 1-6,text,true,,7315,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,25,0,0
+1796488472077,8,Read the generated groups,200,,Teachers generating groups 1-6,text,true,,7314,484,1,1,http://localhost:8080/api/group-sets/110,8,0,0
+1796488472098,64,Log in,200,,Teachers generating groups 1-7,text,true,,764,235,1,1,http://localhost:8080/api/auth/login,64,0,1
+1796488472162,52,Generate groups,201,,Teachers generating groups 1-7,text,true,,7314,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,52,0,0
+1796488472215,8,Read the generated groups,200,,Teachers generating groups 1-7,text,true,,7313,484,1,1,http://localhost:8080/api/group-sets/111,8,0,0
+1796488472224,23,Generate groups,201,,Teachers generating groups 1-7,text,true,,7314,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,23,0,0
+1796488472247,7,Read the generated groups,200,,Teachers generating groups 1-7,text,true,,7313,484,1,1,http://localhost:8080/api/group-sets/112,7,0,0
+1796488472254,77,Generate groups,201,,Teachers generating groups 1-7,text,true,,7314,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,77,0,0
+1796488472332,7,Read the generated groups,200,,Teachers generating groups 1-7,text,true,,7314,484,1,1,http://localhost:8080/api/group-sets/113,7,0,0
+1796488472339,28,Generate groups,201,,Teachers generating groups 1-7,text,true,,7315,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,28,0,0
+1796488472367,7,Read the generated groups,200,,Teachers generating groups 1-7,text,true,,7313,484,1,1,http://localhost:8080/api/group-sets/114,7,0,0
+1796488472375,24,Generate groups,201,,Teachers generating groups 1-7,text,true,,7315,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,24,0,0
+1796488472399,7,Read the generated groups,200,,Teachers generating groups 1-7,text,true,,7314,484,1,1,http://localhost:8080/api/group-sets/115,7,0,0
+1796488472406,24,Generate groups,201,,Teachers generating groups 1-7,text,true,,7315,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,24,0,0
+1796488472430,7,Read the generated groups,200,,Teachers generating groups 1-7,text,true,,7314,484,1,1,http://localhost:8080/api/group-sets/116,7,0,0
+1796488472437,24,Generate groups,201,,Teachers generating groups 1-7,text,true,,7315,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,24,0,0
+1796488472462,6,Read the generated groups,200,,Teachers generating groups 1-7,text,true,,7314,484,1,1,http://localhost:8080/api/group-sets/117,6,0,0
+1796488472468,24,Generate groups,201,,Teachers generating groups 1-7,text,true,,7314,545,2,2,http://localhost:8080/api/grouping-contexts/1/group-sets,24,0,0
+1796488472493,6,Read the generated groups,200,,Teachers generating groups 1-7,text,true,,7314,484,2,2,http://localhost:8080/api/group-sets/118,6,0,0
+1796488472499,20,Generate groups,201,,Teachers generating groups 1-7,text,true,,7315,545,2,2,http://localhost:8080/api/grouping-contexts/1/group-sets,20,0,0
+1796488472520,6,Read the generated groups,200,,Teachers generating groups 1-7,text,true,,7314,484,2,2,http://localhost:8080/api/group-sets/119,6,0,0
+1796488472527,21,Generate groups,201,,Teachers generating groups 1-7,text,true,,7315,545,2,2,http://localhost:8080/api/grouping-contexts/1/group-sets,21,0,0
+1796488472487,62,Log in,200,,Teachers generating groups 1-8,text,true,,764,235,2,2,http://localhost:8080/api/auth/login,62,0,1
+1796488472549,6,Read the generated groups,200,,Teachers generating groups 1-7,text,true,,7314,484,2,2,http://localhost:8080/api/group-sets/120,6,0,0
+1796488472550,22,Generate groups,201,,Teachers generating groups 1-8,text,true,,7315,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,22,0,0
+1796488472573,7,Read the generated groups,200,,Teachers generating groups 1-8,text,true,,7314,484,1,1,http://localhost:8080/api/group-sets/121,7,0,0
+1796488472581,23,Generate groups,201,,Teachers generating groups 1-8,text,true,,7315,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,23,0,0
+1796488472605,7,Read the generated groups,200,,Teachers generating groups 1-8,text,true,,7314,484,1,1,http://localhost:8080/api/group-sets/122,7,0,0
+1796488472612,23,Generate groups,201,,Teachers generating groups 1-8,text,true,,7314,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,23,0,0
+1796488472635,6,Read the generated groups,200,,Teachers generating groups 1-8,text,true,,7314,484,1,1,http://localhost:8080/api/group-sets/123,6,0,0
+1796488472641,20,Generate groups,201,,Teachers generating groups 1-8,text,true,,7315,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,20,0,0
+1796488472661,6,Read the generated groups,200,,Teachers generating groups 1-8,text,true,,7314,484,1,1,http://localhost:8080/api/group-sets/124,6,0,0
+1796488472667,20,Generate groups,201,,Teachers generating groups 1-8,text,true,,7314,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,20,0,0
+1796488472687,5,Read the generated groups,200,,Teachers generating groups 1-8,text,true,,7314,484,1,1,http://localhost:8080/api/group-sets/125,5,0,0
+1796488472693,23,Generate groups,201,,Teachers generating groups 1-8,text,true,,7315,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,23,0,0
+1796488472717,6,Read the generated groups,200,,Teachers generating groups 1-8,text,true,,7313,484,1,1,http://localhost:8080/api/group-sets/126,6,0,0
+1796488472723,25,Generate groups,201,,Teachers generating groups 1-8,text,true,,7314,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,25,0,0
+1796488472748,6,Read the generated groups,200,,Teachers generating groups 1-8,text,true,,7313,484,1,1,http://localhost:8080/api/group-sets/127,6,0,0
+1796488472755,26,Generate groups,201,,Teachers generating groups 1-8,text,true,,7314,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,26,0,0
+1796488472781,8,Read the generated groups,200,,Teachers generating groups 1-8,text,true,,7314,484,1,1,http://localhost:8080/api/group-sets/128,8,0,0
+1796488472789,24,Generate groups,201,,Teachers generating groups 1-8,text,true,,7314,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,24,0,0
+1796488472814,6,Read the generated groups,200,,Teachers generating groups 1-8,text,true,,7314,484,1,1,http://localhost:8080/api/group-sets/129,6,0,0
+1796488472820,21,Generate groups,201,,Teachers generating groups 1-8,text,true,,7315,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,21,0,0
+1796488472842,6,Read the generated groups,200,,Teachers generating groups 1-8,text,true,,7314,484,1,1,http://localhost:8080/api/group-sets/130,6,0,0
+1796488472891,59,Log in,200,,Teachers generating groups 1-9,text,true,,764,235,1,1,http://localhost:8080/api/auth/login,59,0,0
+1796488472950,22,Generate groups,201,,Teachers generating groups 1-9,text,true,,7315,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,22,0,0
+1796488472972,6,Read the generated groups,200,,Teachers generating groups 1-9,text,true,,7314,484,1,1,http://localhost:8080/api/group-sets/131,6,0,0
+1796488472978,22,Generate groups,201,,Teachers generating groups 1-9,text,true,,7314,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,22,0,0
+1796488473000,6,Read the generated groups,200,,Teachers generating groups 1-9,text,true,,7313,484,1,1,http://localhost:8080/api/group-sets/132,6,0,0
+1796488473006,19,Generate groups,201,,Teachers generating groups 1-9,text,true,,7315,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,18,0,0
+1796488473025,5,Read the generated groups,200,,Teachers generating groups 1-9,text,true,,7314,484,1,1,http://localhost:8080/api/group-sets/133,5,0,0
+1796488473030,26,Generate groups,201,,Teachers generating groups 1-9,text,true,,7314,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,26,0,0
+1796488473056,13,Read the generated groups,200,,Teachers generating groups 1-9,text,true,,7314,484,1,1,http://localhost:8080/api/group-sets/134,13,0,0
+1796488473070,24,Generate groups,201,,Teachers generating groups 1-9,text,true,,7315,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,24,0,0
+1796488473094,6,Read the generated groups,200,,Teachers generating groups 1-9,text,true,,7313,484,1,1,http://localhost:8080/api/group-sets/135,6,0,0
+1796488473100,20,Generate groups,201,,Teachers generating groups 1-9,text,true,,7315,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,20,0,0
+1796488473120,6,Read the generated groups,200,,Teachers generating groups 1-9,text,true,,7314,484,1,1,http://localhost:8080/api/group-sets/136,6,0,0
+1796488473126,20,Generate groups,201,,Teachers generating groups 1-9,text,true,,7315,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,19,0,0
+1796488473146,6,Read the generated groups,200,,Teachers generating groups 1-9,text,true,,7314,484,1,1,http://localhost:8080/api/group-sets/137,6,0,0
+1796488473152,20,Generate groups,201,,Teachers generating groups 1-9,text,true,,7315,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,20,0,0
+1796488473172,5,Read the generated groups,200,,Teachers generating groups 1-9,text,true,,7314,484,1,1,http://localhost:8080/api/group-sets/138,5,0,0
+1796488473177,19,Generate groups,201,,Teachers generating groups 1-9,text,true,,7315,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,19,0,0
+1796488473196,5,Read the generated groups,200,,Teachers generating groups 1-9,text,true,,7314,484,1,1,http://localhost:8080/api/group-sets/139,5,0,0
+1796488473202,19,Generate groups,201,,Teachers generating groups 1-9,text,true,,7315,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,18,0,0
+1796488473221,5,Read the generated groups,200,,Teachers generating groups 1-9,text,true,,7314,484,1,1,http://localhost:8080/api/group-sets/140,5,0,0
+1796488473295,60,Log in,200,,Teachers generating groups 1-10,text,true,,764,235,1,1,http://localhost:8080/api/auth/login,60,0,0
+1796488473355,21,Generate groups,201,,Teachers generating groups 1-10,text,true,,7315,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,21,0,0
+1796488473377,6,Read the generated groups,200,,Teachers generating groups 1-10,text,true,,7314,484,1,1,http://localhost:8080/api/group-sets/141,6,0,0
+1796488473384,22,Generate groups,201,,Teachers generating groups 1-10,text,true,,7315,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,22,0,0
+1796488473406,7,Read the generated groups,200,,Teachers generating groups 1-10,text,true,,7314,484,1,1,http://localhost:8080/api/group-sets/142,7,0,0
+1796488473413,22,Generate groups,201,,Teachers generating groups 1-10,text,true,,7315,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,22,0,0
+1796488473436,6,Read the generated groups,200,,Teachers generating groups 1-10,text,true,,7314,484,1,1,http://localhost:8080/api/group-sets/143,6,0,0
+1796488473442,19,Generate groups,201,,Teachers generating groups 1-10,text,true,,7313,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,19,0,0
+1796488473462,6,Read the generated groups,200,,Teachers generating groups 1-10,text,true,,7312,484,1,1,http://localhost:8080/api/group-sets/144,6,0,0
+1796488473468,20,Generate groups,201,,Teachers generating groups 1-10,text,true,,7315,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,20,0,0
+1796488473488,6,Read the generated groups,200,,Teachers generating groups 1-10,text,true,,7314,484,1,1,http://localhost:8080/api/group-sets/145,6,0,0
+1796488473494,21,Generate groups,201,,Teachers generating groups 1-10,text,true,,7315,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,21,0,0
+1796488473515,6,Read the generated groups,200,,Teachers generating groups 1-10,text,true,,7314,484,1,1,http://localhost:8080/api/group-sets/146,6,0,0
+1796488473521,20,Generate groups,201,,Teachers generating groups 1-10,text,true,,7314,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,20,0,0
+1796488473542,6,Read the generated groups,200,,Teachers generating groups 1-10,text,true,,7313,484,1,1,http://localhost:8080/api/group-sets/147,6,0,0
+1796488473548,20,Generate groups,201,,Teachers generating groups 1-10,text,true,,7315,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,20,0,0
+1796488473568,5,Read the generated groups,200,,Teachers generating groups 1-10,text,true,,7314,484,1,1,http://localhost:8080/api/group-sets/148,5,0,0
+1796488473574,18,Generate groups,201,,Teachers generating groups 1-10,text,true,,7315,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,18,0,0
+1796488473593,5,Read the generated groups,200,,Teachers generating groups 1-10,text,true,,7314,484,1,1,http://localhost:8080/api/group-sets/149,5,0,0
+1796488473599,19,Generate groups,201,,Teachers generating groups 1-10,text,true,,7315,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,19,0,0
+1796488473618,8,Read the generated groups,200,,Teachers generating groups 1-10,text,true,,7314,484,1,1,http://localhost:8080/api/group-sets/150,8,0,0
+1796488473699,60,Log in,200,,Teachers generating groups 1-11,text,true,,764,235,1,1,http://localhost:8080/api/auth/login,60,0,0
+1796488473759,20,Generate groups,201,,Teachers generating groups 1-11,text,true,,7315,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,20,0,0
+1796488473780,6,Read the generated groups,200,,Teachers generating groups 1-11,text,true,,7313,484,1,1,http://localhost:8080/api/group-sets/151,6,0,0
+1796488473787,20,Generate groups,201,,Teachers generating groups 1-11,text,true,,7315,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,20,0,0
+1796488473808,6,Read the generated groups,200,,Teachers generating groups 1-11,text,true,,7314,484,1,1,http://localhost:8080/api/group-sets/152,6,0,0
+1796488473815,20,Generate groups,201,,Teachers generating groups 1-11,text,true,,7315,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,20,0,0
+1796488473835,6,Read the generated groups,200,,Teachers generating groups 1-11,text,true,,7314,484,1,1,http://localhost:8080/api/group-sets/153,6,0,0
+1796488473841,19,Generate groups,201,,Teachers generating groups 1-11,text,true,,7315,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,19,0,0
+1796488473860,6,Read the generated groups,200,,Teachers generating groups 1-11,text,true,,7314,484,1,1,http://localhost:8080/api/group-sets/154,6,0,0
+1796488473867,19,Generate groups,201,,Teachers generating groups 1-11,text,true,,7315,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,19,0,0
+1796488473887,5,Read the generated groups,200,,Teachers generating groups 1-11,text,true,,7314,484,1,1,http://localhost:8080/api/group-sets/155,5,0,0
+1796488473892,20,Generate groups,201,,Teachers generating groups 1-11,text,true,,7315,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,20,0,0
+1796488473912,6,Read the generated groups,200,,Teachers generating groups 1-11,text,true,,7314,484,1,1,http://localhost:8080/api/group-sets/156,6,0,0
+1796488473918,19,Generate groups,201,,Teachers generating groups 1-11,text,true,,7315,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,19,0,0
+1796488473938,5,Read the generated groups,200,,Teachers generating groups 1-11,text,true,,7314,484,1,1,http://localhost:8080/api/group-sets/157,5,0,0
+1796488473943,19,Generate groups,201,,Teachers generating groups 1-11,text,true,,7314,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,19,0,0
+1796488473963,5,Read the generated groups,200,,Teachers generating groups 1-11,text,true,,7314,484,1,1,http://localhost:8080/api/group-sets/158,5,0,0
+1796488473968,25,Generate groups,201,,Teachers generating groups 1-11,text,true,,7315,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,25,0,0
+1796488473994,14,Read the generated groups,200,,Teachers generating groups 1-11,text,true,,7314,484,1,1,http://localhost:8080/api/group-sets/159,14,0,0
+1796488474009,21,Generate groups,201,,Teachers generating groups 1-11,text,true,,7315,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,21,0,0
+1796488474030,6,Read the generated groups,200,,Teachers generating groups 1-11,text,true,,7314,484,1,1,http://localhost:8080/api/group-sets/160,6,0,0
+1796488474090,61,Log in,200,,Teachers generating groups 1-12,text,true,,764,235,1,1,http://localhost:8080/api/auth/login,61,0,1
+1796488474152,20,Generate groups,201,,Teachers generating groups 1-12,text,true,,7315,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,20,0,0
+1796488474172,6,Read the generated groups,200,,Teachers generating groups 1-12,text,true,,7314,484,1,1,http://localhost:8080/api/group-sets/161,6,0,0
+1796488474179,19,Generate groups,201,,Teachers generating groups 1-12,text,true,,7315,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,19,0,0
+1796488474198,6,Read the generated groups,200,,Teachers generating groups 1-12,text,true,,7314,484,1,1,http://localhost:8080/api/group-sets/162,6,0,0
+1796488474204,19,Generate groups,201,,Teachers generating groups 1-12,text,true,,7314,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,19,0,0
+1796488474223,6,Read the generated groups,200,,Teachers generating groups 1-12,text,true,,7314,484,1,1,http://localhost:8080/api/group-sets/163,6,0,0
+1796488474229,20,Generate groups,201,,Teachers generating groups 1-12,text,true,,7315,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,20,0,0
+1796488474250,6,Read the generated groups,200,,Teachers generating groups 1-12,text,true,,7314,484,1,1,http://localhost:8080/api/group-sets/164,6,0,0
+1796488474256,21,Generate groups,201,,Teachers generating groups 1-12,text,true,,7315,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,21,0,0
+1796488474277,6,Read the generated groups,200,,Teachers generating groups 1-12,text,true,,7313,484,1,1,http://localhost:8080/api/group-sets/165,6,0,0
+1796488474284,20,Generate groups,201,,Teachers generating groups 1-12,text,true,,7315,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,20,0,0
+1796488474304,6,Read the generated groups,200,,Teachers generating groups 1-12,text,true,,7314,484,1,1,http://localhost:8080/api/group-sets/166,6,0,0
+1796488474310,21,Generate groups,201,,Teachers generating groups 1-12,text,true,,7313,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,21,0,0
+1796488474331,6,Read the generated groups,200,,Teachers generating groups 1-12,text,true,,7312,484,1,1,http://localhost:8080/api/group-sets/167,6,0,0
+1796488474337,19,Generate groups,201,,Teachers generating groups 1-12,text,true,,7315,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,19,0,0
+1796488474357,5,Read the generated groups,200,,Teachers generating groups 1-12,text,true,,7314,484,1,1,http://localhost:8080/api/group-sets/168,5,0,0
+1796488474363,19,Generate groups,201,,Teachers generating groups 1-12,text,true,,7315,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,18,0,0
+1796488474382,6,Read the generated groups,200,,Teachers generating groups 1-12,text,true,,7314,484,1,1,http://localhost:8080/api/group-sets/169,6,0,0
+1796488474388,19,Generate groups,201,,Teachers generating groups 1-12,text,true,,7314,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,19,0,0
+1796488474408,6,Read the generated groups,200,,Teachers generating groups 1-12,text,true,,7314,484,1,1,http://localhost:8080/api/group-sets/170,6,0,0
+1796488474495,60,Log in,200,,Teachers generating groups 1-13,text,true,,764,235,1,1,http://localhost:8080/api/auth/login,60,0,1
+1796488474556,22,Generate groups,201,,Teachers generating groups 1-13,text,true,,7315,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,22,0,0
+1796488474579,6,Read the generated groups,200,,Teachers generating groups 1-13,text,true,,7314,484,1,1,http://localhost:8080/api/group-sets/171,6,0,0
+1796488474585,20,Generate groups,201,,Teachers generating groups 1-13,text,true,,7315,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,20,0,0
+1796488474606,6,Read the generated groups,200,,Teachers generating groups 1-13,text,true,,7314,484,1,1,http://localhost:8080/api/group-sets/172,6,0,0
+1796488474612,22,Generate groups,201,,Teachers generating groups 1-13,text,true,,7314,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,22,0,0
+1796488474634,7,Read the generated groups,200,,Teachers generating groups 1-13,text,true,,7313,484,1,1,http://localhost:8080/api/group-sets/173,7,0,0
+1796488474641,20,Generate groups,201,,Teachers generating groups 1-13,text,true,,7315,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,20,0,0
+1796488474661,7,Read the generated groups,200,,Teachers generating groups 1-13,text,true,,7314,484,1,1,http://localhost:8080/api/group-sets/174,7,0,0
+1796488474668,24,Generate groups,201,,Teachers generating groups 1-13,text,true,,7315,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,24,0,0
+1796488474693,7,Read the generated groups,200,,Teachers generating groups 1-13,text,true,,7313,484,1,1,http://localhost:8080/api/group-sets/175,7,0,0
+1796488474700,21,Generate groups,201,,Teachers generating groups 1-13,text,true,,7315,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,21,0,0
+1796488474722,6,Read the generated groups,200,,Teachers generating groups 1-13,text,true,,7314,484,1,1,http://localhost:8080/api/group-sets/176,6,0,0
+1796488474728,23,Generate groups,201,,Teachers generating groups 1-13,text,true,,7315,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,23,0,0
+1796488474751,6,Read the generated groups,200,,Teachers generating groups 1-13,text,true,,7313,484,1,1,http://localhost:8080/api/group-sets/177,6,0,0
+1796488474758,20,Generate groups,201,,Teachers generating groups 1-13,text,true,,7315,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,20,0,0
+1796488474779,6,Read the generated groups,200,,Teachers generating groups 1-13,text,true,,7314,484,1,1,http://localhost:8080/api/group-sets/178,6,0,0
+1796488474786,22,Generate groups,201,,Teachers generating groups 1-13,text,true,,7315,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,22,0,0
+1796488474809,6,Read the generated groups,200,,Teachers generating groups 1-13,text,true,,7314,484,1,1,http://localhost:8080/api/group-sets/179,6,0,0
+1796488474816,21,Generate groups,201,,Teachers generating groups 1-13,text,true,,7315,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,21,0,0
+1796488474838,7,Read the generated groups,200,,Teachers generating groups 1-13,text,true,,7314,484,1,1,http://localhost:8080/api/group-sets/180,7,0,0
+1796488474900,61,Log in,200,,Teachers generating groups 1-14,text,true,,764,235,1,1,http://localhost:8080/api/auth/login,61,0,0
+1796488474962,22,Generate groups,201,,Teachers generating groups 1-14,text,true,,7315,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,22,0,0
+1796488474985,6,Read the generated groups,200,,Teachers generating groups 1-14,text,true,,7314,484,1,1,http://localhost:8080/api/group-sets/181,6,0,0
+1796488474991,20,Generate groups,201,,Teachers generating groups 1-14,text,true,,7315,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,20,0,0
+1796488475012,6,Read the generated groups,200,,Teachers generating groups 1-14,text,true,,7314,484,1,1,http://localhost:8080/api/group-sets/182,6,0,0
+1796488475018,19,Generate groups,201,,Teachers generating groups 1-14,text,true,,7315,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,19,0,0
+1796488475038,7,Read the generated groups,200,,Teachers generating groups 1-14,text,true,,7314,484,1,1,http://localhost:8080/api/group-sets/183,7,0,0
+1796488475045,35,Generate groups,201,,Teachers generating groups 1-14,text,true,,7315,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,35,0,0
+1796488475080,10,Read the generated groups,200,,Teachers generating groups 1-14,text,true,,7314,484,1,1,http://localhost:8080/api/group-sets/184,10,0,0
+1796488475091,23,Generate groups,201,,Teachers generating groups 1-14,text,true,,7314,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,23,0,0
+1796488475114,7,Read the generated groups,200,,Teachers generating groups 1-14,text,true,,7313,484,1,1,http://localhost:8080/api/group-sets/185,7,0,0
+1796488475121,22,Generate groups,201,,Teachers generating groups 1-14,text,true,,7315,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,22,0,0
+1796488475144,6,Read the generated groups,200,,Teachers generating groups 1-14,text,true,,7314,484,1,1,http://localhost:8080/api/group-sets/186,6,0,0
+1796488475150,22,Generate groups,201,,Teachers generating groups 1-14,text,true,,7315,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,22,0,0
+1796488475172,7,Read the generated groups,200,,Teachers generating groups 1-14,text,true,,7314,484,1,1,http://localhost:8080/api/group-sets/187,7,0,0
+1796488475179,22,Generate groups,201,,Teachers generating groups 1-14,text,true,,7315,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,22,0,0
+1796488475202,6,Read the generated groups,200,,Teachers generating groups 1-14,text,true,,7314,484,1,1,http://localhost:8080/api/group-sets/188,6,0,0
+1796488475208,21,Generate groups,201,,Teachers generating groups 1-14,text,true,,7315,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,21,0,0
+1796488475229,6,Read the generated groups,200,,Teachers generating groups 1-14,text,true,,7314,484,1,1,http://localhost:8080/api/group-sets/189,6,0,0
+1796488475236,19,Generate groups,201,,Teachers generating groups 1-14,text,true,,7314,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,19,0,0
+1796488475255,6,Read the generated groups,200,,Teachers generating groups 1-14,text,true,,7313,484,1,1,http://localhost:8080/api/group-sets/190,6,0,0
+1796488475291,61,Log in,200,,Teachers generating groups 1-15,text,true,,761,235,1,1,http://localhost:8080/api/auth/login,61,0,0
+1796488475352,25,Generate groups,201,,Teachers generating groups 1-15,text,true,,7315,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,25,0,0
+1796488475377,6,Read the generated groups,200,,Teachers generating groups 1-15,text,true,,7314,484,1,1,http://localhost:8080/api/group-sets/191,6,0,0
+1796488475384,21,Generate groups,201,,Teachers generating groups 1-15,text,true,,7315,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,21,0,0
+1796488475406,6,Read the generated groups,200,,Teachers generating groups 1-15,text,true,,7314,484,1,1,http://localhost:8080/api/group-sets/192,6,0,0
+1796488475413,18,Generate groups,201,,Teachers generating groups 1-15,text,true,,7315,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,18,0,0
+1796488475431,5,Read the generated groups,200,,Teachers generating groups 1-15,text,true,,7314,484,1,1,http://localhost:8080/api/group-sets/193,5,0,0
+1796488475436,18,Generate groups,201,,Teachers generating groups 1-15,text,true,,7315,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,18,0,0
+1796488475455,5,Read the generated groups,200,,Teachers generating groups 1-15,text,true,,7314,484,1,1,http://localhost:8080/api/group-sets/194,5,0,0
+1796488475460,18,Generate groups,201,,Teachers generating groups 1-15,text,true,,7315,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,18,0,0
+1796488475478,5,Read the generated groups,200,,Teachers generating groups 1-15,text,true,,7314,484,1,1,http://localhost:8080/api/group-sets/195,5,0,0
+1796488475483,18,Generate groups,201,,Teachers generating groups 1-15,text,true,,7315,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,18,0,0
+1796488475501,5,Read the generated groups,200,,Teachers generating groups 1-15,text,true,,7314,484,1,1,http://localhost:8080/api/group-sets/196,5,0,0
+1796488475506,17,Generate groups,201,,Teachers generating groups 1-15,text,true,,7315,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,17,0,0
+1796488475524,5,Read the generated groups,200,,Teachers generating groups 1-15,text,true,,7313,484,1,1,http://localhost:8080/api/group-sets/197,5,0,0
+1796488475529,20,Generate groups,201,,Teachers generating groups 1-15,text,true,,7315,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,20,0,0
+1796488475549,6,Read the generated groups,200,,Teachers generating groups 1-15,text,true,,7314,484,1,1,http://localhost:8080/api/group-sets/198,6,0,0
+1796488475555,19,Generate groups,201,,Teachers generating groups 1-15,text,true,,7314,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,19,0,0
+1796488475574,6,Read the generated groups,200,,Teachers generating groups 1-15,text,true,,7314,484,1,1,http://localhost:8080/api/group-sets/199,6,0,0
+1796488475580,21,Generate groups,201,,Teachers generating groups 1-15,text,true,,7314,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,21,0,0
+1796488475601,5,Read the generated groups,200,,Teachers generating groups 1-15,text,true,,7314,484,1,1,http://localhost:8080/api/group-sets/200,5,0,0
+1796488475695,63,Log in,200,,Teachers generating groups 1-16,text,true,,764,235,1,1,http://localhost:8080/api/auth/login,63,0,1
+1796488475758,21,Generate groups,201,,Teachers generating groups 1-16,text,true,,7315,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,21,0,0
+1796488475779,6,Read the generated groups,200,,Teachers generating groups 1-16,text,true,,7314,484,1,1,http://localhost:8080/api/group-sets/201,6,0,0
+1796488475785,22,Generate groups,201,,Teachers generating groups 1-16,text,true,,7315,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,22,0,0
+1796488475807,6,Read the generated groups,200,,Teachers generating groups 1-16,text,true,,7314,484,1,1,http://localhost:8080/api/group-sets/202,6,0,0
+1796488475814,17,Generate groups,201,,Teachers generating groups 1-16,text,true,,7315,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,17,0,0
+1796488475831,5,Read the generated groups,200,,Teachers generating groups 1-16,text,true,,7314,484,1,1,http://localhost:8080/api/group-sets/203,5,0,0
+1796488475836,17,Generate groups,201,,Teachers generating groups 1-16,text,true,,7312,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,17,0,0
+1796488475854,4,Read the generated groups,200,,Teachers generating groups 1-16,text,true,,7312,484,1,1,http://localhost:8080/api/group-sets/204,4,0,0
+1796488475859,17,Generate groups,201,,Teachers generating groups 1-16,text,true,,7315,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,17,0,0
+1796488475876,5,Read the generated groups,200,,Teachers generating groups 1-16,text,true,,7314,484,1,1,http://localhost:8080/api/group-sets/205,5,0,0
+1796488475881,17,Generate groups,201,,Teachers generating groups 1-16,text,true,,7314,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,17,0,0
+1796488475899,5,Read the generated groups,200,,Teachers generating groups 1-16,text,true,,7313,484,1,1,http://localhost:8080/api/group-sets/206,5,0,0
+1796488475904,19,Generate groups,201,,Teachers generating groups 1-16,text,true,,7315,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,19,0,0
+1796488475923,5,Read the generated groups,200,,Teachers generating groups 1-16,text,true,,7314,484,1,1,http://localhost:8080/api/group-sets/207,5,0,0
+1796488475928,23,Generate groups,201,,Teachers generating groups 1-16,text,true,,7315,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,23,0,0
+1796488475951,13,Read the generated groups,200,,Teachers generating groups 1-16,text,true,,7314,484,1,1,http://localhost:8080/api/group-sets/208,13,0,0
+1796488475965,21,Generate groups,201,,Teachers generating groups 1-16,text,true,,7315,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,21,0,0
+1796488475987,5,Read the generated groups,200,,Teachers generating groups 1-16,text,true,,7314,484,1,1,http://localhost:8080/api/group-sets/209,5,0,0
+1796488475992,18,Generate groups,201,,Teachers generating groups 1-16,text,true,,7314,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,18,0,0
+1796488476010,5,Read the generated groups,200,,Teachers generating groups 1-16,text,true,,7311,484,1,1,http://localhost:8080/api/group-sets/210,5,0,0
+1796488476097,60,Log in,200,,Teachers generating groups 1-17,text,true,,764,235,1,1,http://localhost:8080/api/auth/login,60,0,0
+1796488476158,19,Generate groups,201,,Teachers generating groups 1-17,text,true,,7315,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,19,0,0
+1796488476177,5,Read the generated groups,200,,Teachers generating groups 1-17,text,true,,7314,484,1,1,http://localhost:8080/api/group-sets/211,5,0,0
+1796488476182,18,Generate groups,201,,Teachers generating groups 1-17,text,true,,7315,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,18,0,0
+1796488476201,5,Read the generated groups,200,,Teachers generating groups 1-17,text,true,,7314,484,1,1,http://localhost:8080/api/group-sets/212,5,0,0
+1796488476206,20,Generate groups,201,,Teachers generating groups 1-17,text,true,,7313,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,20,0,0
+1796488476226,5,Read the generated groups,200,,Teachers generating groups 1-17,text,true,,7313,484,1,1,http://localhost:8080/api/group-sets/213,5,0,0
+1796488476231,18,Generate groups,201,,Teachers generating groups 1-17,text,true,,7315,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,18,0,0
+1796488476250,5,Read the generated groups,200,,Teachers generating groups 1-17,text,true,,7314,484,1,1,http://localhost:8080/api/group-sets/214,5,0,0
+1796488476255,17,Generate groups,201,,Teachers generating groups 1-17,text,true,,7315,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,17,0,0
+1796488476272,5,Read the generated groups,200,,Teachers generating groups 1-17,text,true,,7314,484,1,1,http://localhost:8080/api/group-sets/215,5,0,0
+1796488476277,18,Generate groups,201,,Teachers generating groups 1-17,text,true,,7315,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,18,0,0
+1796488476295,5,Read the generated groups,200,,Teachers generating groups 1-17,text,true,,7314,484,1,1,http://localhost:8080/api/group-sets/216,5,0,0
+1796488476300,19,Generate groups,201,,Teachers generating groups 1-17,text,true,,7315,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,19,0,0
+1796488476319,5,Read the generated groups,200,,Teachers generating groups 1-17,text,true,,7314,484,1,1,http://localhost:8080/api/group-sets/217,5,0,0
+1796488476324,18,Generate groups,201,,Teachers generating groups 1-17,text,true,,7315,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,18,0,0
+1796488476343,5,Read the generated groups,200,,Teachers generating groups 1-17,text,true,,7314,484,1,1,http://localhost:8080/api/group-sets/218,5,0,0
+1796488476348,17,Generate groups,201,,Teachers generating groups 1-17,text,true,,7315,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,17,0,0
+1796488476366,4,Read the generated groups,200,,Teachers generating groups 1-17,text,true,,7313,484,1,1,http://localhost:8080/api/group-sets/219,4,0,0
+1796488476370,19,Generate groups,201,,Teachers generating groups 1-17,text,true,,7315,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,19,0,0
+1796488476389,6,Read the generated groups,200,,Teachers generating groups 1-17,text,true,,7314,484,1,1,http://localhost:8080/api/group-sets/220,6,0,0
+1796488476501,60,Log in,200,,Teachers generating groups 1-18,text,true,,764,235,1,1,http://localhost:8080/api/auth/login,60,0,0
+1796488476562,19,Generate groups,201,,Teachers generating groups 1-18,text,true,,7313,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,19,0,0
+1796488476581,5,Read the generated groups,200,,Teachers generating groups 1-18,text,true,,7312,484,1,1,http://localhost:8080/api/group-sets/221,5,0,0
+1796488476586,17,Generate groups,201,,Teachers generating groups 1-18,text,true,,7314,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,17,0,0
+1796488476604,4,Read the generated groups,200,,Teachers generating groups 1-18,text,true,,7313,484,1,1,http://localhost:8080/api/group-sets/222,4,0,0
+1796488476608,18,Generate groups,201,,Teachers generating groups 1-18,text,true,,7315,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,18,0,0
+1796488476626,5,Read the generated groups,200,,Teachers generating groups 1-18,text,true,,7314,484,1,1,http://localhost:8080/api/group-sets/223,5,0,0
+1796488476631,18,Generate groups,201,,Teachers generating groups 1-18,text,true,,7315,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,18,0,0
+1796488476649,6,Read the generated groups,200,,Teachers generating groups 1-18,text,true,,7314,484,1,1,http://localhost:8080/api/group-sets/224,6,0,0
+1796488476655,21,Generate groups,201,,Teachers generating groups 1-18,text,true,,7315,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,21,0,0
+1796488476677,5,Read the generated groups,200,,Teachers generating groups 1-18,text,true,,7314,484,1,1,http://localhost:8080/api/group-sets/225,5,0,0
+1796488476683,20,Generate groups,201,,Teachers generating groups 1-18,text,true,,7315,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,20,0,0
+1796488476704,5,Read the generated groups,200,,Teachers generating groups 1-18,text,true,,7314,484,1,1,http://localhost:8080/api/group-sets/226,5,0,0
+1796488476709,20,Generate groups,201,,Teachers generating groups 1-18,text,true,,7314,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,19,0,0
+1796488476729,6,Read the generated groups,200,,Teachers generating groups 1-18,text,true,,7314,484,1,1,http://localhost:8080/api/group-sets/227,5,0,0
+1796488476735,19,Generate groups,201,,Teachers generating groups 1-18,text,true,,7315,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,19,0,0
+1796488476755,5,Read the generated groups,200,,Teachers generating groups 1-18,text,true,,7314,484,1,1,http://localhost:8080/api/group-sets/228,5,0,0
+1796488476760,20,Generate groups,201,,Teachers generating groups 1-18,text,true,,7315,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,20,0,0
+1796488476780,6,Read the generated groups,200,,Teachers generating groups 1-18,text,true,,7314,484,1,1,http://localhost:8080/api/group-sets/229,6,0,0
+1796488476786,20,Generate groups,201,,Teachers generating groups 1-18,text,true,,7315,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,20,0,0
+1796488476806,6,Read the generated groups,200,,Teachers generating groups 1-18,text,true,,7313,484,1,1,http://localhost:8080/api/group-sets/230,6,0,0
+1796488476889,61,Log in,200,,Teachers generating groups 1-19,text,true,,764,235,1,1,http://localhost:8080/api/auth/login,61,0,1
+1796488476951,18,Generate groups,201,,Teachers generating groups 1-19,text,true,,7314,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,18,0,0
+1796488476970,5,Read the generated groups,200,,Teachers generating groups 1-19,text,true,,7314,484,1,1,http://localhost:8080/api/group-sets/231,5,0,0
+1796488476975,18,Generate groups,201,,Teachers generating groups 1-19,text,true,,7314,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,18,0,0
+1796488476993,5,Read the generated groups,200,,Teachers generating groups 1-19,text,true,,7313,484,1,1,http://localhost:8080/api/group-sets/232,5,0,0
+1796488476998,23,Generate groups,201,,Teachers generating groups 1-19,text,true,,7314,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,23,0,0
+1796488477022,13,Read the generated groups,200,,Teachers generating groups 1-19,text,true,,7313,484,1,1,http://localhost:8080/api/group-sets/233,13,0,0
+1796488477035,24,Generate groups,201,,Teachers generating groups 1-19,text,true,,7315,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,24,0,0
+1796488477059,6,Read the generated groups,200,,Teachers generating groups 1-19,text,true,,7314,484,1,1,http://localhost:8080/api/group-sets/234,6,0,0
+1796488477065,20,Generate groups,201,,Teachers generating groups 1-19,text,true,,7314,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,20,0,0
+1796488477085,5,Read the generated groups,200,,Teachers generating groups 1-19,text,true,,7314,484,1,1,http://localhost:8080/api/group-sets/235,5,0,0
+1796488477090,18,Generate groups,201,,Teachers generating groups 1-19,text,true,,7315,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,18,0,0
+1796488477108,5,Read the generated groups,200,,Teachers generating groups 1-19,text,true,,7314,484,1,1,http://localhost:8080/api/group-sets/236,5,0,0
+1796488477113,17,Generate groups,201,,Teachers generating groups 1-19,text,true,,7315,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,17,0,0
+1796488477130,5,Read the generated groups,200,,Teachers generating groups 1-19,text,true,,7314,484,1,1,http://localhost:8080/api/group-sets/237,5,0,0
+1796488477135,16,Generate groups,201,,Teachers generating groups 1-19,text,true,,7315,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,16,0,0
+1796488477152,5,Read the generated groups,200,,Teachers generating groups 1-19,text,true,,7314,484,1,1,http://localhost:8080/api/group-sets/238,5,0,0
+1796488477157,19,Generate groups,201,,Teachers generating groups 1-19,text,true,,7315,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,19,0,0
+1796488477176,4,Read the generated groups,200,,Teachers generating groups 1-19,text,true,,7314,484,1,1,http://localhost:8080/api/group-sets/239,4,0,0
+1796488477181,17,Generate groups,201,,Teachers generating groups 1-19,text,true,,7315,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,17,0,0
+1796488477198,6,Read the generated groups,200,,Teachers generating groups 1-19,text,true,,7314,484,1,1,http://localhost:8080/api/group-sets/240,6,0,0
+1796488477296,63,Log in,200,,Teachers generating groups 1-20,text,true,,764,235,1,1,http://localhost:8080/api/auth/login,63,0,1
+1796488477359,19,Generate groups,201,,Teachers generating groups 1-20,text,true,,7315,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,19,0,0
+1796488477379,4,Read the generated groups,200,,Teachers generating groups 1-20,text,true,,7314,484,1,1,http://localhost:8080/api/group-sets/241,4,0,0
+1796488477384,17,Generate groups,201,,Teachers generating groups 1-20,text,true,,7315,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,17,0,0
+1796488477401,5,Read the generated groups,200,,Teachers generating groups 1-20,text,true,,7314,484,1,1,http://localhost:8080/api/group-sets/242,5,0,0
+1796488477406,21,Generate groups,201,,Teachers generating groups 1-20,text,true,,7315,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,21,0,0
+1796488477427,5,Read the generated groups,200,,Teachers generating groups 1-20,text,true,,7314,484,1,1,http://localhost:8080/api/group-sets/243,5,0,0
+1796488477432,18,Generate groups,201,,Teachers generating groups 1-20,text,true,,7315,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,18,0,0
+1796488477451,5,Read the generated groups,200,,Teachers generating groups 1-20,text,true,,7314,484,1,1,http://localhost:8080/api/group-sets/244,5,0,0
+1796488477456,18,Generate groups,201,,Teachers generating groups 1-20,text,true,,7314,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,18,0,0
+1796488477474,5,Read the generated groups,200,,Teachers generating groups 1-20,text,true,,7314,484,1,1,http://localhost:8080/api/group-sets/245,5,0,0
+1796488477479,19,Generate groups,201,,Teachers generating groups 1-20,text,true,,7315,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,19,0,0
+1796488477498,5,Read the generated groups,200,,Teachers generating groups 1-20,text,true,,7314,484,1,1,http://localhost:8080/api/group-sets/246,5,0,0
+1796488477503,17,Generate groups,201,,Teachers generating groups 1-20,text,true,,7314,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,17,0,0
+1796488477521,4,Read the generated groups,200,,Teachers generating groups 1-20,text,true,,7314,484,1,1,http://localhost:8080/api/group-sets/247,4,0,0
+1796488477525,17,Generate groups,201,,Teachers generating groups 1-20,text,true,,7315,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,17,0,0
+1796488477543,4,Read the generated groups,200,,Teachers generating groups 1-20,text,true,,7312,484,1,1,http://localhost:8080/api/group-sets/248,4,0,0
+1796488477548,18,Generate groups,201,,Teachers generating groups 1-20,text,true,,7315,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,18,0,0
+1796488477567,5,Read the generated groups,200,,Teachers generating groups 1-20,text,true,,7314,484,1,1,http://localhost:8080/api/group-sets/249,5,0,0
+1796488477572,19,Generate groups,201,,Teachers generating groups 1-20,text,true,,7314,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,19,0,0
+1796488477591,5,Read the generated groups,200,,Teachers generating groups 1-20,text,true,,7313,484,1,1,http://localhost:8080/api/group-sets/250,5,0,0
+1796488477700,60,Log in,200,,Teachers generating groups 1-21,text,true,,764,235,1,1,http://localhost:8080/api/auth/login,60,0,0
+1796488477760,18,Generate groups,201,,Teachers generating groups 1-21,text,true,,7315,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,18,0,0
+1796488477778,5,Read the generated groups,200,,Teachers generating groups 1-21,text,true,,7314,484,1,1,http://localhost:8080/api/group-sets/251,5,0,0
+1796488477784,16,Generate groups,201,,Teachers generating groups 1-21,text,true,,7315,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,16,0,0
+1796488477801,4,Read the generated groups,200,,Teachers generating groups 1-21,text,true,,7314,484,1,1,http://localhost:8080/api/group-sets/252,4,0,0
+1796488477806,18,Generate groups,201,,Teachers generating groups 1-21,text,true,,7315,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,18,0,0
+1796488477825,5,Read the generated groups,200,,Teachers generating groups 1-21,text,true,,7314,484,1,1,http://localhost:8080/api/group-sets/253,5,0,0
+1796488477830,19,Generate groups,201,,Teachers generating groups 1-21,text,true,,7315,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,19,0,0
+1796488477849,5,Read the generated groups,200,,Teachers generating groups 1-21,text,true,,7314,484,1,1,http://localhost:8080/api/group-sets/254,5,0,0
+1796488477854,38,Generate groups,201,,Teachers generating groups 1-21,text,true,,7315,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,38,0,0
+1796488477892,6,Read the generated groups,200,,Teachers generating groups 1-21,text,true,,7314,484,1,1,http://localhost:8080/api/group-sets/255,6,0,0
+1796488477898,19,Generate groups,201,,Teachers generating groups 1-21,text,true,,7315,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,19,0,0
+1796488477918,6,Read the generated groups,200,,Teachers generating groups 1-21,text,true,,7313,484,1,1,http://localhost:8080/api/group-sets/256,6,0,0
+1796488477924,19,Generate groups,201,,Teachers generating groups 1-21,text,true,,7315,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,19,0,0
+1796488477943,5,Read the generated groups,200,,Teachers generating groups 1-21,text,true,,7314,484,1,1,http://localhost:8080/api/group-sets/257,5,0,0
+1796488477949,22,Generate groups,201,,Teachers generating groups 1-21,text,true,,7315,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,22,0,0
+1796488477972,13,Read the generated groups,200,,Teachers generating groups 1-21,text,true,,7314,484,1,1,http://localhost:8080/api/group-sets/258,13,0,0
+1796488477986,22,Generate groups,201,,Teachers generating groups 1-21,text,true,,7315,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,22,0,0
+1796488478009,5,Read the generated groups,200,,Teachers generating groups 1-21,text,true,,7314,484,1,1,http://localhost:8080/api/group-sets/259,5,0,0
+1796488478014,16,Generate groups,201,,Teachers generating groups 1-21,text,true,,7315,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,16,0,0
+1796488478031,4,Read the generated groups,200,,Teachers generating groups 1-21,text,true,,7314,484,1,1,http://localhost:8080/api/group-sets/260,4,0,0
+1796488478088,59,Log in,200,,Teachers generating groups 1-22,text,true,,764,235,1,1,http://localhost:8080/api/auth/login,59,0,0
+1796488478147,19,Generate groups,201,,Teachers generating groups 1-22,text,true,,7315,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,19,0,0
+1796488478166,5,Read the generated groups,200,,Teachers generating groups 1-22,text,true,,7314,484,1,1,http://localhost:8080/api/group-sets/261,5,0,0
+1796488478171,17,Generate groups,201,,Teachers generating groups 1-22,text,true,,7315,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,17,0,0
+1796488478189,4,Read the generated groups,200,,Teachers generating groups 1-22,text,true,,7314,484,1,1,http://localhost:8080/api/group-sets/262,4,0,0
+1796488478194,17,Generate groups,201,,Teachers generating groups 1-22,text,true,,7315,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,17,0,0
+1796488478211,5,Read the generated groups,200,,Teachers generating groups 1-22,text,true,,7314,484,1,1,http://localhost:8080/api/group-sets/263,5,0,0
+1796488478216,17,Generate groups,201,,Teachers generating groups 1-22,text,true,,7314,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,17,0,0
+1796488478234,5,Read the generated groups,200,,Teachers generating groups 1-22,text,true,,7313,484,1,1,http://localhost:8080/api/group-sets/264,5,0,0
+1796488478239,17,Generate groups,201,,Teachers generating groups 1-22,text,true,,7315,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,17,0,0
+1796488478256,5,Read the generated groups,200,,Teachers generating groups 1-22,text,true,,7313,484,1,1,http://localhost:8080/api/group-sets/265,5,0,0
+1796488478261,18,Generate groups,201,,Teachers generating groups 1-22,text,true,,7315,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,18,0,0
+1796488478279,5,Read the generated groups,200,,Teachers generating groups 1-22,text,true,,7313,484,1,1,http://localhost:8080/api/group-sets/266,5,0,0
+1796488478284,17,Generate groups,201,,Teachers generating groups 1-22,text,true,,7315,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,17,0,0
+1796488478301,5,Read the generated groups,200,,Teachers generating groups 1-22,text,true,,7314,484,1,1,http://localhost:8080/api/group-sets/267,5,0,0
+1796488478306,17,Generate groups,201,,Teachers generating groups 1-22,text,true,,7315,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,17,0,0
+1796488478323,5,Read the generated groups,200,,Teachers generating groups 1-22,text,true,,7314,484,1,1,http://localhost:8080/api/group-sets/268,5,0,0
+1796488478328,17,Generate groups,201,,Teachers generating groups 1-22,text,true,,7314,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,17,0,0
+1796488478346,5,Read the generated groups,200,,Teachers generating groups 1-22,text,true,,7313,484,1,1,http://localhost:8080/api/group-sets/269,5,0,0
+1796488478351,17,Generate groups,201,,Teachers generating groups 1-22,text,true,,7313,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,17,0,0
+1796488478368,5,Read the generated groups,200,,Teachers generating groups 1-22,text,true,,7312,484,1,1,http://localhost:8080/api/group-sets/270,5,0,0
+1796488478492,58,Log in,200,,Teachers generating groups 1-23,text,true,,764,235,1,1,http://localhost:8080/api/auth/login,58,0,0
+1796488478551,17,Generate groups,201,,Teachers generating groups 1-23,text,true,,7315,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,17,0,0
+1796488478569,5,Read the generated groups,200,,Teachers generating groups 1-23,text,true,,7314,484,1,1,http://localhost:8080/api/group-sets/271,5,0,0
+1796488478574,16,Generate groups,201,,Teachers generating groups 1-23,text,true,,7315,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,16,0,0
+1796488478591,4,Read the generated groups,200,,Teachers generating groups 1-23,text,true,,7314,484,1,1,http://localhost:8080/api/group-sets/272,4,0,0
+1796488478595,17,Generate groups,201,,Teachers generating groups 1-23,text,true,,7315,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,17,0,0
+1796488478612,4,Read the generated groups,200,,Teachers generating groups 1-23,text,true,,7314,484,1,1,http://localhost:8080/api/group-sets/273,4,0,0
+1796488478617,17,Generate groups,201,,Teachers generating groups 1-23,text,true,,7315,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,17,0,0
+1796488478634,5,Read the generated groups,200,,Teachers generating groups 1-23,text,true,,7314,484,1,1,http://localhost:8080/api/group-sets/274,5,0,0
+1796488478639,18,Generate groups,201,,Teachers generating groups 1-23,text,true,,7315,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,18,0,0
+1796488478657,5,Read the generated groups,200,,Teachers generating groups 1-23,text,true,,7313,484,1,1,http://localhost:8080/api/group-sets/275,5,0,0
+1796488478662,17,Generate groups,201,,Teachers generating groups 1-23,text,true,,7315,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,17,0,0
+1796488478679,5,Read the generated groups,200,,Teachers generating groups 1-23,text,true,,7314,484,1,1,http://localhost:8080/api/group-sets/276,5,0,0
+1796488478684,19,Generate groups,201,,Teachers generating groups 1-23,text,true,,7315,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,19,0,0
+1796488478704,5,Read the generated groups,200,,Teachers generating groups 1-23,text,true,,7314,484,1,1,http://localhost:8080/api/group-sets/277,5,0,0
+1796488478709,18,Generate groups,201,,Teachers generating groups 1-23,text,true,,7315,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,18,0,0
+1796488478728,4,Read the generated groups,200,,Teachers generating groups 1-23,text,true,,7314,484,1,1,http://localhost:8080/api/group-sets/278,4,0,0
+1796488478732,22,Generate groups,201,,Teachers generating groups 1-23,text,true,,7315,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,21,0,0
+1796488478754,6,Read the generated groups,200,,Teachers generating groups 1-23,text,true,,7314,484,1,1,http://localhost:8080/api/group-sets/279,6,0,0
+1796488478760,19,Generate groups,201,,Teachers generating groups 1-23,text,true,,7314,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,19,0,0
+1796488478779,5,Read the generated groups,200,,Teachers generating groups 1-23,text,true,,7313,484,1,1,http://localhost:8080/api/group-sets/280,5,0,0
+1796488478897,59,Log in,200,,Teachers generating groups 1-24,text,true,,764,235,1,1,http://localhost:8080/api/auth/login,59,0,0
+1796488478957,19,Generate groups,201,,Teachers generating groups 1-24,text,true,,7315,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,19,0,0
+1796488478976,6,Read the generated groups,200,,Teachers generating groups 1-24,text,true,,7314,484,1,1,http://localhost:8080/api/group-sets/281,6,0,0
+1796488478982,17,Generate groups,201,,Teachers generating groups 1-24,text,true,,7315,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,17,0,0
+1796488479000,5,Read the generated groups,200,,Teachers generating groups 1-24,text,true,,7314,484,1,1,http://localhost:8080/api/group-sets/282,5,0,0
+1796488479005,25,Generate groups,201,,Teachers generating groups 1-24,text,true,,7315,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,25,0,0
+1796488479030,14,Read the generated groups,200,,Teachers generating groups 1-24,text,true,,7314,484,1,1,http://localhost:8080/api/group-sets/283,14,0,0
+1796488479044,23,Generate groups,201,,Teachers generating groups 1-24,text,true,,7314,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,23,0,0
+1796488479068,5,Read the generated groups,200,,Teachers generating groups 1-24,text,true,,7314,484,1,1,http://localhost:8080/api/group-sets/284,5,0,0
+1796488479073,16,Generate groups,201,,Teachers generating groups 1-24,text,true,,7315,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,16,0,0
+1796488479089,5,Read the generated groups,200,,Teachers generating groups 1-24,text,true,,7314,484,1,1,http://localhost:8080/api/group-sets/285,5,0,0
+1796488479094,17,Generate groups,201,,Teachers generating groups 1-24,text,true,,7315,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,17,0,0
+1796488479111,5,Read the generated groups,200,,Teachers generating groups 1-24,text,true,,7314,484,1,1,http://localhost:8080/api/group-sets/286,5,0,0
+1796488479116,17,Generate groups,201,,Teachers generating groups 1-24,text,true,,7315,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,17,0,0
+1796488479133,5,Read the generated groups,200,,Teachers generating groups 1-24,text,true,,7313,484,1,1,http://localhost:8080/api/group-sets/287,5,0,0
+1796488479138,34,Generate groups,201,,Teachers generating groups 1-24,text,true,,7315,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,34,0,0
+1796488479173,5,Read the generated groups,200,,Teachers generating groups 1-24,text,true,,7314,484,1,1,http://localhost:8080/api/group-sets/288,5,0,0
+1796488479178,17,Generate groups,201,,Teachers generating groups 1-24,text,true,,7315,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,17,0,0
+1796488479196,5,Read the generated groups,200,,Teachers generating groups 1-24,text,true,,7314,484,1,1,http://localhost:8080/api/group-sets/289,5,0,0
+1796488479201,17,Generate groups,201,,Teachers generating groups 1-24,text,true,,7315,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,17,0,0
+1796488479218,5,Read the generated groups,200,,Teachers generating groups 1-24,text,true,,7313,484,1,1,http://localhost:8080/api/group-sets/290,5,0,0
+1796488479299,61,Log in,200,,Teachers generating groups 1-25,text,true,,761,235,1,1,http://localhost:8080/api/auth/login,61,0,0
+1796488479360,19,Generate groups,201,,Teachers generating groups 1-25,text,true,,7314,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,19,0,0
+1796488479379,5,Read the generated groups,200,,Teachers generating groups 1-25,text,true,,7313,484,1,1,http://localhost:8080/api/group-sets/291,5,0,0
+1796488479384,17,Generate groups,201,,Teachers generating groups 1-25,text,true,,7314,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,17,0,0
+1796488479402,4,Read the generated groups,200,,Teachers generating groups 1-25,text,true,,7314,484,1,1,http://localhost:8080/api/group-sets/292,4,0,0
+1796488479407,17,Generate groups,201,,Teachers generating groups 1-25,text,true,,7315,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,17,0,0
+1796488479425,4,Read the generated groups,200,,Teachers generating groups 1-25,text,true,,7314,484,1,1,http://localhost:8080/api/group-sets/293,4,0,0
+1796488479430,19,Generate groups,201,,Teachers generating groups 1-25,text,true,,7315,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,19,0,0
+1796488479450,6,Read the generated groups,200,,Teachers generating groups 1-25,text,true,,7314,484,1,1,http://localhost:8080/api/group-sets/294,6,0,0
+1796488479456,18,Generate groups,201,,Teachers generating groups 1-25,text,true,,7315,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,18,0,0
+1796488479474,4,Read the generated groups,200,,Teachers generating groups 1-25,text,true,,7313,484,1,1,http://localhost:8080/api/group-sets/295,4,0,0
+1796488479479,16,Generate groups,201,,Teachers generating groups 1-25,text,true,,7315,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,16,0,0
+1796488479495,4,Read the generated groups,200,,Teachers generating groups 1-25,text,true,,7314,484,1,1,http://localhost:8080/api/group-sets/296,4,0,0
+1796488479499,17,Generate groups,201,,Teachers generating groups 1-25,text,true,,7315,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,17,0,0
+1796488479517,4,Read the generated groups,200,,Teachers generating groups 1-25,text,true,,7314,484,1,1,http://localhost:8080/api/group-sets/297,4,0,0
+1796488479521,18,Generate groups,201,,Teachers generating groups 1-25,text,true,,7315,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,18,0,0
+1796488479539,4,Read the generated groups,200,,Teachers generating groups 1-25,text,true,,7314,484,1,1,http://localhost:8080/api/group-sets/298,4,0,0
+1796488479544,16,Generate groups,201,,Teachers generating groups 1-25,text,true,,7315,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,16,0,0
+1796488479560,6,Read the generated groups,200,,Teachers generating groups 1-25,text,true,,7314,484,1,1,http://localhost:8080/api/group-sets/299,6,0,0
+1796488479566,17,Generate groups,201,,Teachers generating groups 1-25,text,true,,7315,545,1,1,http://localhost:8080/api/grouping-contexts/1/group-sets,17,0,0
+1796488479583,5,Read the generated groups,200,,Teachers generating groups 1-25,text,true,,7313,484,1,1,http://localhost:8080/api/group-sets/300,5,0,0
